@@ -1,10 +1,13 @@
 {
   "version": 1,
   "maxWorkers": 3,
-  "gates": {
-    "fast": [],
-    "full": []
-  },
+  "gates": [
+    {
+      "name": "unit",
+      "cmd": "python3 -m unittest tests.test_company_research_line",
+      "fast": true
+    }
+  ],
   "scout": {
     "enabled": true,
     "model": "smol"
