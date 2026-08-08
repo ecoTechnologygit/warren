@@ -2,19 +2,19 @@
 
 ## Approach
 
-- Fix review #2 at the source by making the valuation frame prose and its bracket citation/evidence drawer agree exactly.
-- Preserve original T1 behavior and prior rework fixes: identity resolution, source/fact schemas, derived values, source gate, and readable evidence-backed report output.
-- Add a focused report-output provenance test that treats section 9 top-level valuation prose as an observable contract: every named valuation input must be backed by a cited ID and present in the section evidence drawer.
-- Refresh the committed Microsoft smoke artifacts after the focused tests pass so the checked-in report matches the renderer.
+- Inspect the current `line/T1` worktree and in-progress rebase state without touching the parent checkout.
+- Rebase `line/T1` onto current `main`, resolving conflicts conservatively by preserving the approved T1 implementation and the valid line gate configuration now present on `main`.
+- If conflicts touch behavior or committed artifacts, run the focused company research workflow test/fixture command that covers the preserved behavior.
+- Update `handoff.md` with the conflict cause, resolution, and verification evidence.
 
 ## Files to touch
 
-- `src/company_research_line.py` — valuation-frame prose/citation/evidence IDs.
-- `tests/test_company_research_line.py` — focused valuation prose provenance regression test.
-- `.omp/line/runs/T1/microsoft-smoke/*` — refreshed smoke artifacts if output changes.
-- `.omp/line/runs/T1/{plan.md,decision.md,handoff.md}` — required run artifacts updated for rework #2.
+- `.omp/line/config.json` if the rebase conflict involves the line gate configuration.
+- `.omp/line/runs/T1/{plan.md,decision.md,handoff.md}` for required run artifacts and rebase evidence.
+- Only conflict-marked files, if any additional files are reported by git.
 
 ## Test plan
 
-- Run the focused unit tests for the workflow only: `python3 -m unittest tests.test_company_research_line`.
-- Run the CLI against the Microsoft fixture into `.omp/line/runs/T1/microsoft-smoke` to refresh committed smoke artifacts and prove output generation still works.
+- Inspect conflict state with `git status --porcelain` and relevant git rebase metadata.
+- Run the focused unit command already used by T1 if behavior files are touched: `python3 -m unittest tests.test_company_research_line`.
+- Always verify final clean state with `git status --porcelain` and record `git log --oneline` for the rebase/conflict-resolution commit(s).
