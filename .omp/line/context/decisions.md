@@ -3,3 +3,4 @@
 - Initial project shape: build a source-grounded company research line before building automation.
 - Report format: readable top layer plus collapsible evidence drawers, so non-technical readers can consume the report while auditors can inspect provenance.
 - Data model: facts and derived values receive stable IDs so report claims can link to source evidence and formulas.
+- T1 — chose a deterministic standard-library Python workflow with curated Microsoft FY2024 fixture before live scraping — preserves inspectability while proving provenance, source-gate, derived-value, and report-rendering contracts.
