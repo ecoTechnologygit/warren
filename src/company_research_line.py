@@ -129,12 +129,14 @@ def resolve_identity(company_input: str, fixture: dict[str, Any]) -> IdentityRes
         ("canonical_name", [identity.get("canonicalName", "")]),
         ("alias", identity.get("aliases", [])),
     ]
+    exact_candidates: list[tuple[str, str, str]] = []
     for match_kind, candidates in matchers:
         for candidate in candidates:
             if not candidate:
                 continue
             normalized_candidate = normalize_input(candidate)
-            if normalized == normalized_candidate or normalized in normalized_candidate:
+            exact_candidates.append((match_kind, candidate, normalized_candidate))
+            if normalized == normalized_candidate:
                 return IdentityResolution(
                     company_id=identity["companyId"],
                     canonical_name=identity["canonicalName"],
@@ -149,6 +151,28 @@ def resolve_identity(company_input: str, fixture: dict[str, Any]) -> IdentityRes
                     investor_relations_url=identity.get("investorRelationsUrl"),
                 )
 
+    fuzzy_matches = [
+        f"{match_kind} {candidate!r}"
+        for match_kind, candidate, normalized_candidate in exact_candidates
+        if normalized and (normalized in normalized_candidate or normalized_candidate in normalized)
+    ]
+    if fuzzy_matches:
+        return IdentityResolution(
+            company_id=identity["companyId"],
+            canonical_name=identity["canonicalName"],
+            input=raw,
+            match_kind="fuzzy_partial",
+            confidence="ambiguous",
+            ambiguity=[
+                f"Input {raw!r} partially matched {', '.join(fuzzy_matches)} but partial identity inputs are not confirmed.",
+                "Use an exact ticker, canonical name, alias, official domain, or investor-relations URL to confirm identity.",
+            ],
+            official_domain=identity["officialDomain"],
+            ticker=identity.get("ticker"),
+            exchange=identity.get("exchange"),
+            cik=identity.get("cik"),
+            investor_relations_url=identity.get("investorRelationsUrl"),
+        )
     return IdentityResolution(
         company_id=identity["companyId"],
         canonical_name=identity["canonicalName"],
@@ -412,6 +436,8 @@ def render_report(
             )
             if fact.get("formula"):
                 lines.append(f"  - Formula: `{fact['formula']}` using {', '.join(fact.get('inputFactIds', []))}")
+            elif fact.get("inputFactIds"):
+                lines.append(f"  - Supporting record IDs: {', '.join(fact['inputFactIds'])}")
             if fact.get("period") or fact.get("unit") or fact.get("currency"):
                 lines.append(
                     f"  - Period/unit/currency: {fact.get('period', 'n/a')} / {fact.get('unit', 'n/a')} / {fact.get('currency', 'n/a')}"
@@ -434,11 +460,11 @@ def render_report(
         "source_ids": ", ".join(["S-MSFT-AR24", "S-SEC-SUBMISSIONS", "S-MSFT-IR"]),
         "confidence": "medium for synthesis; high for directly cited financial facts",
         "notes": "Identity confidence: " + identity.confidence + (f"; ambiguity: {'; '.join(identity.ambiguity)}" if identity.ambiguity else "; no ambiguity recorded."),
-        "products": claim("F-BUSINESS-DESCRIPTION"),
-        "buyer": "Enterprises, developers, public-sector customers, consumers, advertisers, and gamers pay for Microsoft software, cloud, devices, gaming, and advertising offerings. [F-PBP-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION]",
-        "end_user": "Workers, developers, IT operators, gamers, LinkedIn members, and organizations use the offerings directly or through enterprise deployments. [F-PBP-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION]",
-        "business_model": "A mixed software, cloud consumption, subscription, advertising, devices, gaming, and services model; deferred revenue and RPO indicate substantial contracted recurring or future-recognized revenue. [F-UNEARNED-REVENUE, F-RPO, F-BUSINESS-DESCRIPTION]",
-        "evidence_block": evidence_for(["F-BUSINESS-DESCRIPTION", "F-PBP-DESCRIPTION", "F-IC-DESCRIPTION", "F-MPC-DESCRIPTION", "F-UNEARNED-REVENUE", "F-RPO"]),
+        "products": claim("C-PRODUCTS"),
+        "buyer": claim("C-BUYER"),
+        "end_user": claim("C-END-USER"),
+        "business_model": claim("C-BUSINESS-MODEL"),
+        "evidence_block": evidence_for(["C-PRODUCTS", "C-BUYER", "C-END-USER", "C-BUSINESS-MODEL", "F-BUSINESS-DESCRIPTION", "F-PBP-DESCRIPTION", "F-IC-DESCRIPTION", "F-MPC-DESCRIPTION", "F-UNEARNED-REVENUE", "F-RPO"]),
         "revenue": value("F-REVENUE"),
         "gross_margin": value("D-GROSS-MARGIN"),
         "operating_margin": value("D-OPERATING-MARGIN"),

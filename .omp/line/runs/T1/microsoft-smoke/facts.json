@@ -1009,6 +1009,94 @@
     ]
   },
   {
+    "claim": "Microsoft's official FY2024 disclosures describe a product and service portfolio spanning software, cloud-based solutions, applications, server products, online advertising, devices, gaming, productivity, communication, information services, public/private/hybrid server products and cloud services, Windows, search, and news advertising.",
+    "claimType": "synthesis",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "id": "C-PRODUCTS",
+    "inputFactIds": [
+      "F-BUSINESS-DESCRIPTION",
+      "F-PBP-DESCRIPTION",
+      "F-IC-DESCRIPTION",
+      "F-MPC-DESCRIPTION"
+    ],
+    "locator": "Synthesis of FY2024 annual report business and segment descriptions",
+    "metric": "products_supported",
+    "notes": "Reviewed synthesis limited to official product and service descriptions. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024 analysis",
+    "quote": "Synthesizes F-BUSINESS-DESCRIPTION, F-PBP-DESCRIPTION, F-IC-DESCRIPTION, and F-MPC-DESCRIPTION product/service disclosures.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24",
+      "S-MSFT-AZURE"
+    ]
+  },
+  {
+    "claim": "The fixture supports only Microsoft's customer and commercial framing: More Personal Computing products and services put customers at the center of the experience, and $269 billion of remaining performance obligations related to the commercial portion of revenue; it does not directly classify buyer personas beyond those disclosures.",
+    "claimType": "synthesis",
+    "companyId": "microsoft-corp",
+    "confidence": "medium",
+    "id": "C-BUYER",
+    "inputFactIds": [
+      "F-MPC-DESCRIPTION",
+      "F-RPO"
+    ],
+    "locator": "Synthesis of FY2024 annual report segment and remaining-performance-obligation disclosures",
+    "metric": "buyer_supported",
+    "notes": "Prevents overbroad customer-category claims that are not directly supported by the fixture. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024 analysis",
+    "quote": "Synthesizes F-MPC-DESCRIPTION customer wording and F-RPO commercial revenue wording; no unsupported buyer personas are inferred.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claim": "The fixture supports product-level user/operator evidence rather than persona-level labels: official disclosures describe productivity, communication, information services, server products, cloud services, enterprise services, Windows, devices, gaming, search, and news advertising, but do not directly identify workers, IT operators, public-sector customers, advertisers, or gamers as buyer/user categories.",
+    "claimType": "synthesis",
+    "companyId": "microsoft-corp",
+    "confidence": "medium",
+    "id": "C-END-USER",
+    "inputFactIds": [
+      "F-PBP-DESCRIPTION",
+      "F-IC-DESCRIPTION",
+      "F-MPC-DESCRIPTION"
+    ],
+    "locator": "Synthesis of FY2024 annual report reportable segment descriptions",
+    "metric": "end_user_supported",
+    "notes": "Rephrased to keep user/operator claims within direct source support. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024 analysis",
+    "quote": "Synthesizes F-PBP-DESCRIPTION, F-IC-DESCRIPTION, and F-MPC-DESCRIPTION; persona labels are intentionally not inferred from product labels.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24",
+      "S-MSFT-AZURE"
+    ]
+  },
+  {
+    "claim": "The supported business-model evidence is a disclosed mix of software, services, devices, cloud services, advertising, gaming, and enterprise services plus unearned revenue and remaining performance obligations, including $269 billion related to the commercial portion of revenue; the workflow does not label specific pricing models beyond those disclosures.",
+    "claimType": "synthesis",
+    "companyId": "microsoft-corp",
+    "confidence": "medium",
+    "id": "C-BUSINESS-MODEL",
+    "inputFactIds": [
+      "F-BUSINESS-DESCRIPTION",
+      "F-IC-DESCRIPTION",
+      "F-MPC-DESCRIPTION",
+      "F-UNEARNED-REVENUE",
+      "F-RPO"
+    ],
+    "locator": "Synthesis of FY2024 annual report business, segment, unearned-revenue, and RPO disclosures",
+    "metric": "business_model_supported",
+    "notes": "Business-model claim is typed and reviewed rather than hardcoded report prose. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024 analysis",
+    "quote": "Synthesizes F-BUSINESS-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION, F-UNEARNED-REVENUE, and F-RPO.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
     "claim": "Buffett-style judgment: Microsoft has many characteristics an owner-oriented analyst likes--large profits, strong cash generation, broad product ecosystems, and substantial recurring or contracted revenue indicators--but the workflow stops short of a buy/avoid conclusion because it has not introduced market price, normalized reinvestment needs, or a margin-of-safety calculation.",
     "claimType": "synthesis",
     "companyId": "microsoft-corp",

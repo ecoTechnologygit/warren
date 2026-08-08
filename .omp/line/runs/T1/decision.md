@@ -20,3 +20,9 @@ Implemented the first Company Research Line as a deterministic, fixture-backed P
 - Adding a package manager and external validation/rendering libraries was rejected because the first repo state is empty and should stay easy to run with system Python.
 - Building a scraper first was rejected because the task emphasizes source-grounded correctness and inspectability before automation complexity.
 - Rendering an ad hoc report was rejected because the acceptance criterion requires using `templates/company-report.md`.
+
+## Rework #1 decisions
+
+- Free cash flow remains a derived value because the workflow computes it from operating cash flow minus capex; the report now cites `D-FCF` rather than inventing an unsupported `F-FCF` fact.
+- Identity resolution now confirms only exact normalized ticker, domain, investor-relations URL, canonical-name, or alias matches. Partial inputs stay attached to the fixture candidate for demonstration output but are marked `ambiguous` with notes instead of `confirmed`.
+- Buyer, user/operator, products, and business-model prose now comes from typed `C-*` synthesis records that pass the source gate and carry supporting `inputFactIds`; the report renderer no longer hardcodes unsupported buyer/persona categories.

@@ -644,6 +644,56 @@
   },
   {
     "claimType": "synthesis",
+    "confidence": "high",
+    "id": "C-PRODUCTS",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24",
+      "S-MSFT-AZURE"
+    ]
+  },
+  {
+    "claimType": "synthesis",
+    "confidence": "medium",
+    "id": "C-BUYER",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "synthesis",
+    "confidence": "medium",
+    "id": "C-END-USER",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24",
+      "S-MSFT-AZURE"
+    ]
+  },
+  {
+    "claimType": "synthesis",
+    "confidence": "medium",
+    "id": "C-BUSINESS-MODEL",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "synthesis",
     "confidence": "medium",
     "id": "C-BUFFETT-JUDGMENT",
     "reasons": [

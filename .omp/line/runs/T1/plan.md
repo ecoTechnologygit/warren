@@ -2,21 +2,22 @@
 
 ## Approach
 
-- Build a boring, inspectable Python implementation using only the standard library so the empty repo has no package-management dependency.
-- Represent a company dossier as local fixture data plus deterministic pipeline stages: intake, identity resolution, source map loading, fact extraction, source gate, derived-value computation, Markdown rendering.
-- Use Microsoft as the focused public-company fixture because its FY2024 Form 10-K / annual report and investor-relations pages provide official/company-linked evidence for identity, financials, segments, products, management, capital allocation, and risks.
-- Keep source and fact records in the existing schema shapes; add only code, fixture data, tests, and small docs updates needed to make the executable workflow discoverable.
+- Fix reviewer item 1 at the source by changing the report template's free-cash-flow citation to the produced derived ID `D-FCF`.
+- Add a focused report-integrity test that extracts every bracketed `F-*`, `D-*`, `C-*`, and `S-*` citation in `company_report.md` and proves it resolves to a produced fact/derived/synthesis/source record.
+- Replace permissive identity substring confirmation with exact normalized matching for ticker, official domain, investor-relations URL, canonical name, and aliases; fuzzy/partial matches stay on the fixture identity but are marked ambiguous with notes.
+- Move the rendered buyer/user/business-model prose into reviewed synthesis records, rephrase it to only claims supported by the fixture facts, and render those reviewed records instead of hardcoded prose.
+- Refresh the committed Microsoft smoke artifacts after the focused tests pass.
 
 ## Files to touch
 
-- `src/company_research_line.py` — executable workflow and CLI.
-- `tests/fixtures/microsoft_2024.json` — official/company-linked fixture with sources, facts, and source-gate cases.
-- `tests/test_company_research_line.py` — focused behavioral verification.
-- `README.md` and, only if needed, `docs/company-research-line-spec.md` — document the first executable command and produced artifacts.
-- `.omp/line/runs/T1/{plan.md,decision.md,handoff.md}` — run artifacts required by the line.
+- `src/company_research_line.py` — exact identity matching, reviewed claim rendering, evidence support IDs.
+- `templates/company-report.md` — `D-FCF` citation.
+- `tests/fixtures/microsoft_2024.json` — typed synthesis records for products, buyer/customer evidence, user/operator evidence, and business-model evidence.
+- `tests/test_company_research_line.py` — focused tests for partial identity inputs, report citation resolution, and rendered reviewed synthesis claims.
+- `.omp/line/runs/T1/microsoft-smoke/*` — refreshed smoke report/artifacts if output changes.
+- `.omp/line/runs/T1/{plan.md,decision.md,handoff.md}` — required run artifacts updated for rework.
 
 ## Test plan
 
 - Run the focused unit tests for the workflow only: `python -m unittest tests.test_company_research_line`.
-- Run the CLI against the Microsoft fixture into a temporary output directory and inspect that it writes identity, sources, facts, derived values, gate results, and Markdown report artifacts.
-- Do not run broad project suites, formatters, or unrelated commands.
+- Run the CLI against the Microsoft fixture into `.omp/line/runs/T1/microsoft-smoke` to refresh committed smoke artifacts and prove output generation still works.

@@ -17,14 +17,38 @@ Microsoft is a diversified software, cloud, productivity, gaming, devices, and a
 
 ## 2. What the company sells
 
-- Core products/services: Microsoft develops and supports software, services, devices, and solutions including cloud-based solutions, applications, server products, online advertising, devices, and gaming. [C-PRODUCTS]
-- Buyer: Enterprises, developers, public-sector customers, consumers, advertisers, and gamers pay for Microsoft software, cloud, devices, gaming, and advertising offerings. [F-PBP-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION] [C-BUYER]
-- End user/operator: Workers, developers, IT operators, gamers, LinkedIn members, and organizations use the offerings directly or through enterprise deployments. [F-PBP-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION] [C-END-USER]
-- Business model: A mixed software, cloud consumption, subscription, advertising, devices, gaming, and services model; deferred revenue and RPO indicate substantial contracted recurring or future-recognized revenue. [F-UNEARNED-REVENUE, F-RPO, F-BUSINESS-DESCRIPTION] [C-BUSINESS-MODEL]
+- Core products/services: Microsoft's official FY2024 disclosures describe a product and service portfolio spanning software, cloud-based solutions, applications, server products, online advertising, devices, gaming, productivity, communication, information services, public/private/hybrid server products and cloud services, Windows, search, and news advertising. [C-PRODUCTS]
+- Buyer: The fixture supports only Microsoft's customer and commercial framing: More Personal Computing products and services put customers at the center of the experience, and $269 billion of remaining performance obligations related to the commercial portion of revenue; it does not directly classify buyer personas beyond those disclosures. [C-BUYER]
+- End user/operator: The fixture supports product-level user/operator evidence rather than persona-level labels: official disclosures describe productivity, communication, information services, server products, cloud services, enterprise services, Windows, devices, gaming, search, and news advertising, but do not directly identify workers, IT operators, public-sector customers, advertisers, or gamers as buyer/user categories. [C-END-USER]
+- Business model: The supported business-model evidence is a disclosed mix of software, services, devices, cloud services, advertising, gaming, and enterprise services plus unearned revenue and remaining performance obligations, including $269 billion related to the commercial portion of revenue; the workflow does not label specific pricing models beyond those disclosures. [C-BUSINESS-MODEL]
 
 <details>
 <summary>Evidence: products, buyers, users, business model</summary>
 
+- **C-PRODUCTS** (synthesis, passed, confidence: high): Microsoft's official FY2024 disclosures describe a product and service portfolio spanning software, cloud-based solutions, applications, server products, online advertising, devices, gaming, productivity, communication, information services, public/private/hybrid server products and cloud services, Windows, search, and news advertising.
+  - Sources: S-MSFT-AR24 (annual_report/primary), S-MSFT-AZURE (official_website/primary)
+  - Locator: Synthesis of FY2024 annual report business and segment descriptions
+  - Quote/extraction note: Synthesizes F-BUSINESS-DESCRIPTION, F-PBP-DESCRIPTION, F-IC-DESCRIPTION, and F-MPC-DESCRIPTION product/service disclosures.
+  - Supporting record IDs: F-BUSINESS-DESCRIPTION, F-PBP-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION
+  - Period/unit/currency: FY2024 analysis / n/a / n/a
+- **C-BUYER** (synthesis, passed, confidence: medium): The fixture supports only Microsoft's customer and commercial framing: More Personal Computing products and services put customers at the center of the experience, and $269 billion of remaining performance obligations related to the commercial portion of revenue; it does not directly classify buyer personas beyond those disclosures.
+  - Sources: S-MSFT-AR24 (annual_report/primary)
+  - Locator: Synthesis of FY2024 annual report segment and remaining-performance-obligation disclosures
+  - Quote/extraction note: Synthesizes F-MPC-DESCRIPTION customer wording and F-RPO commercial revenue wording; no unsupported buyer personas are inferred.
+  - Supporting record IDs: F-MPC-DESCRIPTION, F-RPO
+  - Period/unit/currency: FY2024 analysis / n/a / n/a
+- **C-END-USER** (synthesis, passed, confidence: medium): The fixture supports product-level user/operator evidence rather than persona-level labels: official disclosures describe productivity, communication, information services, server products, cloud services, enterprise services, Windows, devices, gaming, search, and news advertising, but do not directly identify workers, IT operators, public-sector customers, advertisers, or gamers as buyer/user categories.
+  - Sources: S-MSFT-AR24 (annual_report/primary), S-MSFT-AZURE (official_website/primary)
+  - Locator: Synthesis of FY2024 annual report reportable segment descriptions
+  - Quote/extraction note: Synthesizes F-PBP-DESCRIPTION, F-IC-DESCRIPTION, and F-MPC-DESCRIPTION; persona labels are intentionally not inferred from product labels.
+  - Supporting record IDs: F-PBP-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION
+  - Period/unit/currency: FY2024 analysis / n/a / n/a
+- **C-BUSINESS-MODEL** (synthesis, passed, confidence: medium): The supported business-model evidence is a disclosed mix of software, services, devices, cloud services, advertising, gaming, and enterprise services plus unearned revenue and remaining performance obligations, including $269 billion related to the commercial portion of revenue; the workflow does not label specific pricing models beyond those disclosures.
+  - Sources: S-MSFT-AR24 (annual_report/primary)
+  - Locator: Synthesis of FY2024 annual report business, segment, unearned-revenue, and RPO disclosures
+  - Quote/extraction note: Synthesizes F-BUSINESS-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION, F-UNEARNED-REVENUE, and F-RPO.
+  - Supporting record IDs: F-BUSINESS-DESCRIPTION, F-IC-DESCRIPTION, F-MPC-DESCRIPTION, F-UNEARNED-REVENUE, F-RPO
+  - Period/unit/currency: FY2024 analysis / n/a / n/a
 - **F-BUSINESS-DESCRIPTION** (fact, passed, confidence: high): Microsoft develops and supports software, services, devices, and solutions including cloud-based solutions, applications, server products, online advertising, devices, and gaming.
   - Sources: S-MSFT-AR24 (annual_report/primary)
   - Locator: FY2024 annual report Business / What We Offer
@@ -63,7 +87,7 @@ Microsoft is a diversified software, cloud, productivity, gaming, devices, and a
 - Revenue: $245,122 million (FY2024) [F-REVENUE]
 - Gross margin: 69.76% (FY2024) [D-GROSS-MARGIN]
 - Operating margin: 44.64% (FY2024) [D-OPERATING-MARGIN]
-- Free cash flow: $74,071 million (FY2024) [F-FCF]
+- Free cash flow: $74,071 million (FY2024) [D-FCF]
 - Free cash flow margin: 30.22% (FY2024) [D-FCF-MARGIN]
 
 <details>

@@ -34,7 +34,7 @@
 - Revenue: {{revenue}} [F-REVENUE]
 - Gross margin: {{gross_margin}} [D-GROSS-MARGIN]
 - Operating margin: {{operating_margin}} [D-OPERATING-MARGIN]
-- Free cash flow: {{free_cash_flow}} [F-FCF]
+- Free cash flow: {{free_cash_flow}} [D-FCF]
 - Free cash flow margin: {{fcf_margin}} [D-FCF-MARGIN]
 
 <details>

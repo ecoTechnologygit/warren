@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -44,6 +45,15 @@ class CompanyResearchLineTest(unittest.TestCase):
         self.assertEqual(resolved.match_kind, "ambiguous_alias")
         self.assertGreaterEqual(len(resolved.ambiguity), 1)
         self.assertIn("Morgan Stanley", " ".join(resolved.ambiguity))
+
+    def test_identity_resolution_does_not_confirm_partial_inputs(self):
+        for company_input in ["m", "micro", "Investor"]:
+            with self.subTest(company_input=company_input):
+                resolved = resolve_identity(company_input, self.fixture)
+                self.assertEqual(resolved.company_id, "microsoft-corp")
+                self.assertEqual(resolved.confidence, "ambiguous")
+                self.assertEqual(resolved.match_kind, "fuzzy_partial")
+                self.assertIn("partial", " ".join(resolved.ambiguity))
 
     def test_source_map_uses_source_schema_shape(self):
         allowed = set(self.source_schema["properties"])
@@ -114,6 +124,25 @@ class CompanyResearchLineTest(unittest.TestCase):
         self.assertEqual(gate["F-GATE-WEAK-FINANCIAL"]["confidence"], "low")
         self.assertEqual(gate["F-GATE-INFERENCE-AS-FACT"]["reviewStatus"], "rejected")
         self.assertIn("Inference or opinion", " ".join(gate["F-GATE-INFERENCE-AS-FACT"]["reasons"]))
+        for claim_id in ["C-PRODUCTS", "C-BUYER", "C-END-USER", "C-BUSINESS-MODEL"]:
+            with self.subTest(claim_id=claim_id):
+                self.assertEqual(gate[claim_id]["claimType"], "synthesis")
+                self.assertEqual(gate[claim_id]["reviewStatus"], "passed")
+                self.assertIn("S-MSFT-AR24", gate[claim_id]["sourceIds"])
+
+    def test_report_bracketed_citations_resolve_to_produced_records(self):
+        report = self.dossier["reportMarkdown"]
+        produced_ids = {source["id"] for source in self.dossier["sources"]}
+        produced_ids.update(fact["id"] for fact in self.dossier["facts"])
+
+        emitted_ids = set()
+        for bracketed in re.findall(r"\[([^\]]+)\]", report):
+            emitted_ids.update(re.findall(r"\b[FDCS]-[A-Z0-9-]+\b", bracketed))
+
+        self.assertIn("D-FCF", emitted_ids)
+        self.assertNotIn("F-FCF", emitted_ids)
+        self.assertTrue(emitted_ids)
+        self.assertEqual(set(), emitted_ids - produced_ids)
 
     def test_report_uses_template_with_readable_prose_and_evidence_drawers(self):
         report = self.dossier["reportMarkdown"]
@@ -125,6 +154,13 @@ class CompanyResearchLineTest(unittest.TestCase):
         self.assertIn("Formula: `F-GROSS-PROFIT / F-REVENUE`", report)
         self.assertIn("S-MSFT-AR24", report)
         self.assertNotIn("{{", report)
+        facts_by_id = {fact["id"]: fact for fact in self.dossier["facts"]}
+        for claim_id in ["C-PRODUCTS", "C-BUYER", "C-END-USER", "C-BUSINESS-MODEL"]:
+            with self.subTest(claim_id=claim_id):
+                self.assertEqual(facts_by_id[claim_id]["reviewStatus"], "passed")
+                self.assertIn(facts_by_id[claim_id]["claim"], report)
+        self.assertNotIn("Enterprises, developers, public-sector customers, consumers, advertisers, and gamers pay", report)
+        self.assertNotIn("Workers, developers, IT operators, gamers, LinkedIn members", report)
 
     def test_cli_writes_all_expected_artifacts(self):
         with tempfile.TemporaryDirectory() as tmp:
