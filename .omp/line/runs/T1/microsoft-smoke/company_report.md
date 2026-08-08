@@ -339,7 +339,7 @@ The report carries risk claims only where the annual report directly supports th
 
 ## 9. Valuation frame
 
-This first workflow does not fetch market prices, so it does not claim intrinsic value. It supplies valuation inputs instead: revenue growth, margins, FCF, net cash, EPS, R&D intensity, and capital returns. [D-REVENUE-GROWTH, D-GROSS-MARGIN, D-OPERATING-MARGIN, D-FCF, D-FCF-MARGIN, D-NET-CASH, F-DILUTED-EPS]
+This first workflow does not fetch market prices, so it does not claim intrinsic value. It supplies valuation inputs instead: revenue growth, margins, FCF, net cash, and EPS. [D-REVENUE-GROWTH, D-GROSS-MARGIN, D-OPERATING-MARGIN, D-FCF, D-FCF-MARGIN, D-NET-CASH, F-DILUTED-EPS]
 
 <details>
 <summary>Evidence and assumptions: valuation frame</summary>
@@ -385,11 +385,6 @@ This first workflow does not fetch market prices, so it does not claim intrinsic
   - Locator: FY2024 annual report MD&A and EPS note
   - Quote/extraction note: Diluted earnings per share | 11.80 | 9.68 | 22%.
   - Period/unit/currency: FY2024 / USD per share / USD
-- **F-RD-EXPENSE** (fact, passed, confidence: high): Microsoft research and development expense was $29.510 billion in fiscal 2024.
-  - Sources: S-MSFT-AR24 (annual_report/primary)
-  - Locator: FY2024 annual report operating expenses table
-  - Quote/extraction note: Research and development | $29,510 | $27,195 | 9%.
-  - Period/unit/currency: FY2024 / USD millions / USD
 
 </details>
 

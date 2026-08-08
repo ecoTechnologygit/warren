@@ -144,6 +144,40 @@ class CompanyResearchLineTest(unittest.TestCase):
         self.assertTrue(emitted_ids)
         self.assertEqual(set(), emitted_ids - produced_ids)
 
+    def test_valuation_frame_prose_inputs_are_cited_and_in_evidence_drawer(self):
+        report = self.dossier["reportMarkdown"]
+        section = re.search(r"## 9\. Valuation frame\n\n(?P<body>.*?)(?=\n## 10\.)", report, re.S)
+        self.assertIsNotNone(section)
+        body = section.group("body")
+        top_level_prose = body.split("<details>", 1)[0]
+        evidence_drawer = body.split("<details>", 1)[1]
+
+        input_list = re.search(r"valuation inputs instead: (?P<inputs>[^.]+)\.", top_level_prose)
+        self.assertIsNotNone(input_list)
+        named_inputs = {
+            item.strip().lower()
+            for item in re.split(r",\s*(?:and\s+)?|\s+and\s+", input_list.group("inputs"))
+            if item.strip()
+        }
+        supported_inputs = {
+            "revenue growth": {"D-REVENUE-GROWTH"},
+            "margins": {"D-GROSS-MARGIN", "D-OPERATING-MARGIN", "D-FCF-MARGIN"},
+            "fcf": {"D-FCF"},
+            "net cash": {"D-NET-CASH"},
+            "eps": {"F-DILUTED-EPS"},
+            "r&d intensity": {"D-RD-INTENSITY"},
+            "capital returns": {"F-DIVIDENDS-PAID", "F-BUYBACKS"},
+        }
+        self.assertEqual(set(), named_inputs - set(supported_inputs))
+
+        cited_ids = set(re.findall(r"\b[FDCS]-[A-Z0-9-]+\b", top_level_prose))
+        drawer_ids = set(re.findall(r"- \*\*([FDCS]-[A-Z0-9-]+)\*\*", evidence_drawer))
+        for named_input in named_inputs:
+            with self.subTest(named_input=named_input):
+                required_ids = supported_inputs[named_input]
+                self.assertTrue(required_ids.issubset(cited_ids), required_ids - cited_ids)
+                self.assertTrue(required_ids.issubset(drawer_ids), required_ids - drawer_ids)
+
     def test_report_uses_template_with_readable_prose_and_evidence_drawers(self):
         report = self.dossier["reportMarkdown"]
         self.assertIn("# Company Research Report: Microsoft Corporation", report)

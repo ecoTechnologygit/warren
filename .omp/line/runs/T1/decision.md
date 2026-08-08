@@ -26,3 +26,8 @@ Implemented the first Company Research Line as a deterministic, fixture-backed P
 - Free cash flow remains a derived value because the workflow computes it from operating cash flow minus capex; the report now cites `D-FCF` rather than inventing an unsupported `F-FCF` fact.
 - Identity resolution now confirms only exact normalized ticker, domain, investor-relations URL, canonical-name, or alias matches. Partial inputs stay attached to the fixture candidate for demonstration output but are marked `ambiguous` with notes instead of `confirmed`.
 - Buyer, user/operator, products, and business-model prose now comes from typed `C-*` synthesis records that pass the source gate and carry supporting `inputFactIds`; the report renderer no longer hardcodes unsupported buyer/persona categories.
+
+## Rework #2 decisions
+
+- The valuation frame now removes unsupported `R&D intensity` and `capital returns` from top-level section 9 instead of adding more fixture records. This is the smallest correction because section 7 already preserves sourced capital-allocation facts, while section 9 is meant to list only valuation inputs directly cited and shown in its drawer.
+- The report regression test now parses valuation section top-level prose, extracts the named input list, and requires each named input to be backed by both bracket citations and evidence-drawer records. It also models `R&D intensity` and `capital returns` so reintroducing either without support fails.
