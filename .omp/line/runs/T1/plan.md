@@ -1,20 +1,8 @@
 # Plan
 
-## Approach
-
-- Inspect the current `line/T1` worktree and in-progress rebase state without touching the parent checkout.
-- Rebase `line/T1` onto current `main`, resolving conflicts conservatively by preserving the approved T1 implementation and the valid line gate configuration now present on `main`.
-- If conflicts touch behavior or committed artifacts, run the focused company research workflow test/fixture command that covers the preserved behavior.
-- Update `handoff.md` with the conflict cause, resolution, and verification evidence.
-
-## Files to touch
-
-- `.omp/line/config.json` if the rebase conflict involves the line gate configuration.
-- `.omp/line/runs/T1/{plan.md,decision.md,handoff.md}` for required run artifacts and rebase evidence.
-- Only conflict-marked files, if any additional files are reported by git.
-
-## Test plan
-
-- Inspect conflict state with `git status --porcelain` and relevant git rebase metadata.
-- Run the focused unit command already used by T1 if behavior files are touched: `python3 -m unittest tests.test_company_research_line`.
-- Always verify final clean state with `git status --porcelain` and record `git log --oneline` for the rebase/conflict-resolution commit(s).
+- Confirm branch and current rebase state inside the T1 worktree.
+- Rebase `line/T1` onto the current local `main` without touching the parent checkout.
+- Resolve `.gitignore` conservatively if a conflict appears, preserving both the T1 Python/local artifact ignores and the main `.omp/line/state.db*` ignore.
+- Verify `.gitignore` contains `__pycache__/`, `*.py[cod]`, `.pytest_cache/`, `out/`, and `.omp/line/state.db*`.
+- Run focused git/read checks only; no product suites are needed because this is an ignore-file conflict resolution.
+- Update `handoff.md` and `decision.md`, commit all changes, then prove the worktree is clean.
