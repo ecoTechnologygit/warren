@@ -7,4 +7,4 @@
 - Entry point remains `python3 -m src.company_research_line <name|domain|ticker|ir-url> --output <dir>`.
 - Focus fixture remains `tests/fixtures/microsoft_2024.json`; smoke artifacts remain committed under `.omp/line/runs/T1/microsoft-smoke/`.
 - Focused verification after rebase: `python3 -m unittest tests.test_company_research_line` -> `Ran 11 tests in 0.041s` / `OK`.
-- Final status before handoff commit must be rechecked with `git status --short --branch`.
+- Final status after committing rebase artifacts: `git status --short --branch` -> `branch line/T1; staged 0, unstaged 0, untracked 0`.
