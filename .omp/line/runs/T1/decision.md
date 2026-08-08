@@ -31,3 +31,9 @@ Implemented the first Company Research Line as a deterministic, fixture-backed P
 
 - The valuation frame now removes unsupported `R&D intensity` and `capital returns` from top-level section 9 instead of adding more fixture records. This is the smallest correction because section 7 already preserves sourced capital-allocation facts, while section 9 is meant to list only valuation inputs directly cited and shown in its drawer.
 - The report regression test now parses valuation section top-level prose, extracts the named input list, and requires each named input to be backed by both bracket citations and evidence-drawer records. It also models `R&D intensity` and `capital returns` so reintroducing either without support fails.
+
+## Landing rebase decision
+
+- The landing rebase was resolved without changing product behavior: after the generated `.pyc` files that blocked replay were removed, git replayed the approved T1 implementation on top of `main` cleanly.
+- Main's line gate configuration was kept as the source of truth because it is valid repository configuration added after T1 started; the rebased branch now includes `.omp/line/config.json` with the focused unit gate command.
+- No new dossier workflow scope was added during rebase; the only committed changes in this pass are run-artifact updates recording the rebase plan, decision, and handoff evidence.
