@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://warren.local/schemas/fact.schema.json",
+  "title": "CompanyResearchFact",
+  "type": "object",
+  "required": [
+    "id",
+    "companyId",
+    "claim",
+    "claimType",
+    "sourceIds",
+    "confidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(F|D|C)-[A-Z0-9-]+$"
+    },
+    "companyId": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "claimType": {
+      "type": "string",
+      "enum": ["fact", "derived", "inference", "estimate", "opinion", "synthesis"]
+    },
+    "metric": {
+      "type": "string"
+    },
+    "value": {},
+    "unit": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "period": {
+      "type": "string"
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^S-[A-Z0-9-]+$"
+      }
+    },
+    "locator": {
+      "type": "string",
+      "description": "Page, table, URL fragment, filing section, paragraph, or other source locator."
+    },
+    "quote": {
+      "type": "string"
+    },
+    "formula": {
+      "type": "string"
+    },
+    "inputFactIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(F|D|C)-[A-Z0-9-]+$"
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "reviewStatus": {
+      "type": "string",
+      "enum": ["unreviewed", "passed", "downgraded", "rejected"]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

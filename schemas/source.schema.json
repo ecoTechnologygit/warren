@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://warren.local/schemas/source.schema.json",
+  "title": "CompanyResearchSource",
+  "type": "object",
+  "required": [
+    "id",
+    "companyId",
+    "title",
+    "url",
+    "sourceType",
+    "reliabilityTier",
+    "safeFor"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^S-[A-Z0-9-]+$"
+    },
+    "companyId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "publishedDate": {
+      "type": "string"
+    },
+    "retrievedAt": {
+      "type": "string"
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "official_filing",
+        "annual_report",
+        "investor_relations",
+        "official_website",
+        "official_docs",
+        "official_press_release",
+        "official_careers",
+        "official_engineering_blog",
+        "official_repository",
+        "regulator",
+        "third_party_corroborating",
+        "third_party_unverified",
+        "unsafe"
+      ]
+    },
+    "reliabilityTier": {
+      "type": "string",
+      "enum": ["primary", "company_linked", "corroborating", "weak", "unsafe"]
+    },
+    "identityConfidence": {
+      "type": "string",
+      "enum": ["confirmed", "probable", "ambiguous", "unrelated"]
+    },
+    "safeFor": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "identity",
+          "financials",
+          "product",
+          "customers",
+          "geography",
+          "management",
+          "capital_allocation",
+          "risk",
+          "market",
+          "competitors",
+          "technology_stack",
+          "hiring",
+          "none"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
