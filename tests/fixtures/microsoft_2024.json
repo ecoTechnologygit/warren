@@ -1,0 +1,1173 @@
+{
+  "identity": {
+    "companyId": "microsoft-corp",
+    "canonicalName": "Microsoft Corporation",
+    "aliases": [
+      "Microsoft",
+      "Microsoft Corp",
+      "Microsoft Corporation"
+    ],
+    "officialDomain": "microsoft.com",
+    "ticker": "MSFT",
+    "exchange": "Nasdaq",
+    "cik": "0000789019",
+    "investorRelationsUrl": "https://www.microsoft.com/en-us/Investor"
+  },
+  "ambiguityInputs": {
+    "ms": [
+      "Input 'ms' can mean Microsoft ticker shorthand, Morgan Stanley ticker, or the U.S. state abbreviation Mississippi.",
+      "The workflow keeps Microsoft as the fixture candidate but marks identity confidence ambiguous."
+    ]
+  },
+  "sources": [
+    {
+      "id": "S-MSFT-AR24",
+      "companyId": "microsoft-corp",
+      "title": "Microsoft 2024 Annual Report",
+      "url": "https://www.microsoft.com/investor/reports/ar24/",
+      "publisher": "Microsoft Corporation",
+      "publishedDate": "2024-10-18",
+      "retrievedAt": "2026-08-08",
+      "sourceType": "annual_report",
+      "reliabilityTier": "primary",
+      "identityConfidence": "confirmed",
+      "safeFor": [
+        "identity",
+        "financials",
+        "product",
+        "customers",
+        "geography",
+        "management",
+        "capital_allocation",
+        "risk",
+        "technology_stack"
+      ],
+      "notes": "Company-controlled annual report with audited financial statements and business description."
+    },
+    {
+      "id": "S-SEC-SUBMISSIONS",
+      "companyId": "microsoft-corp",
+      "title": "SEC EDGAR company submissions for Microsoft Corp",
+      "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "publishedDate": "2026-08-08",
+      "retrievedAt": "2026-08-08",
+      "sourceType": "regulator",
+      "reliabilityTier": "primary",
+      "identityConfidence": "confirmed",
+      "safeFor": [
+        "identity",
+        "financials"
+      ],
+      "notes": "Regulator record confirming CIK, ticker, SIC, fiscal year end, and filing history."
+    },
+    {
+      "id": "S-MSFT-IR",
+      "companyId": "microsoft-corp",
+      "title": "Microsoft Investor Relations homepage",
+      "url": "https://www.microsoft.com/en-us/Investor",
+      "publisher": "Microsoft Corporation",
+      "publishedDate": "2026-08-08",
+      "retrievedAt": "2026-08-08",
+      "sourceType": "investor_relations",
+      "reliabilityTier": "company_linked",
+      "identityConfidence": "confirmed",
+      "safeFor": [
+        "identity",
+        "financials",
+        "management",
+        "capital_allocation"
+      ],
+      "notes": "Company investor-relations page links annual reports, SEC filings, governance pages, dividends, stock history, and investor contacts."
+    },
+    {
+      "id": "S-MSFT-ABOUT",
+      "companyId": "microsoft-corp",
+      "title": "About Microsoft",
+      "url": "https://www.microsoft.com/en-us/about",
+      "publisher": "Microsoft Corporation",
+      "publishedDate": "2026-08-08",
+      "retrievedAt": "2026-08-08",
+      "sourceType": "official_website",
+      "reliabilityTier": "primary",
+      "identityConfidence": "confirmed",
+      "safeFor": [
+        "identity",
+        "product",
+        "management"
+      ],
+      "notes": "Company-controlled corporate page."
+    },
+    {
+      "id": "S-MSFT-AZURE",
+      "companyId": "microsoft-corp",
+      "title": "Microsoft Azure official website",
+      "url": "https://azure.microsoft.com/en-us/",
+      "publisher": "Microsoft Corporation",
+      "publishedDate": "2026-08-08",
+      "retrievedAt": "2026-08-08",
+      "sourceType": "official_website",
+      "reliabilityTier": "primary",
+      "identityConfidence": "confirmed",
+      "safeFor": [
+        "product",
+        "technology_stack"
+      ],
+      "notes": "Company-controlled product site for Azure cloud services."
+    },
+    {
+      "id": "S-MSFT-GITHUB",
+      "companyId": "microsoft-corp",
+      "title": "Microsoft organization on GitHub",
+      "url": "https://github.com/microsoft",
+      "publisher": "GitHub / Microsoft",
+      "publishedDate": "2026-08-08",
+      "retrievedAt": "2026-08-08",
+      "sourceType": "official_repository",
+      "reliabilityTier": "company_linked",
+      "identityConfidence": "confirmed",
+      "safeFor": [
+        "technology_stack",
+        "product"
+      ],
+      "notes": "Company-linked code hosting presence; useful for technology stack signals, not financial claims."
+    },
+    {
+      "id": "S-RANDOM-BLOG",
+      "companyId": "microsoft-corp",
+      "title": "Unverified market blog example",
+      "url": "https://example.com/unverified-msft-post",
+      "publisher": "Example.com",
+      "publishedDate": "2024-01-01",
+      "retrievedAt": "2026-08-08",
+      "sourceType": "third_party_unverified",
+      "reliabilityTier": "weak",
+      "identityConfidence": "ambiguous",
+      "safeFor": [
+        "none"
+      ],
+      "notes": "Intentional weak-source fixture used only to exercise source-gate downgrade behavior."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F-LEGAL-NAME",
+      "companyId": "microsoft-corp",
+      "claim": "The canonical public-company identity is Microsoft Corporation.",
+      "claimType": "fact",
+      "metric": "identity",
+      "value": "Microsoft Corporation",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-SEC-SUBMISSIONS",
+        "S-MSFT-AR24"
+      ],
+      "locator": "SEC submissions header; FY2024 annual report cover/business section",
+      "quote": "SEC record title: MICROSOFT CORP; annual report is titled Microsoft 2024 Annual Report.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Regulator and company-controlled annual report agree on identity."
+    },
+    {
+      "id": "F-TICKER",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft common stock trades under the ticker MSFT.",
+      "claimType": "fact",
+      "metric": "ticker",
+      "value": "MSFT",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-SEC-SUBMISSIONS",
+        "S-MSFT-AR24"
+      ],
+      "locator": "SEC submissions header; FY2024 annual report market and stockholders section",
+      "quote": "SEC: Ticker: MSFT (Nasdaq). Annual report: Our common stock is traded on the NASDAQ Stock Market under the symbol MSFT.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Ticker is directly stated by regulator and issuer."
+    },
+    {
+      "id": "F-CIK",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft's SEC CIK is 0000789019.",
+      "claimType": "fact",
+      "metric": "cik",
+      "value": "0000789019",
+      "period": "2026-08-08",
+      "sourceIds": [
+        "S-SEC-SUBMISSIONS"
+      ],
+      "locator": "SEC submissions header",
+      "quote": "CIK: 0000789019.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Regulator record."
+    },
+    {
+      "id": "F-EXCHANGE",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft's listed exchange is Nasdaq.",
+      "claimType": "fact",
+      "metric": "exchange",
+      "value": "Nasdaq",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-SEC-SUBMISSIONS",
+        "S-MSFT-AR24"
+      ],
+      "locator": "SEC submissions header; FY2024 annual report market and stockholders section",
+      "quote": "Ticker: MSFT (Nasdaq). Our common stock is traded on the NASDAQ Stock Market.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Directly stated."
+    },
+    {
+      "id": "F-DOMAIN",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft's official domain used by the fixture is microsoft.com.",
+      "claimType": "fact",
+      "metric": "domain",
+      "value": "microsoft.com",
+      "period": "2026-08-08",
+      "sourceIds": [
+        "S-MSFT-IR",
+        "S-MSFT-ABOUT"
+      ],
+      "locator": "Company-controlled URLs",
+      "quote": "Investor and corporate pages are hosted on microsoft.com.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Company-controlled pages establish the domain."
+    },
+    {
+      "id": "F-MISSION",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft states its mission is to empower every person and every organization on the planet to achieve more.",
+      "claimType": "fact",
+      "metric": "mission",
+      "value": "empower every person and every organization on the planet to achieve more",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report shareholder letter and Business/General section",
+      "quote": "...our mission to empower every person and every organization on the planet to achieve more.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Company-stated mission."
+    },
+    {
+      "id": "F-BUSINESS-DESCRIPTION",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft develops and supports software, services, devices, and solutions including cloud-based solutions, applications, server products, online advertising, devices, and gaming.",
+      "claimType": "fact",
+      "metric": "business_description",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report Business / What We Offer",
+      "quote": "Founded in 1975, we develop and support software, services, devices, and solutions... Our products include operating systems... software development tools, and video games. We also design and sell devices...",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Business description is issuer-supplied."
+    },
+    {
+      "id": "F-SEGMENTS",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft reports three segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing.",
+      "claimType": "fact",
+      "metric": "segments",
+      "value": 3,
+      "unit": "segments",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report segment discussion",
+      "quote": "We operate our business and report our financial performance using three segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Segment structure directly stated."
+    },
+    {
+      "id": "F-PBP-DESCRIPTION",
+      "companyId": "microsoft-corp",
+      "claim": "Productivity and Business Processes includes Office Commercial, Office Consumer, LinkedIn, and Dynamics business solutions.",
+      "claimType": "fact",
+      "metric": "segment_description",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report reportable segments / Productivity and Business Processes",
+      "quote": "Our Productivity and Business Processes segment consists of products and services in our portfolio of productivity, communication, and information services...",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Issuer segment description."
+    },
+    {
+      "id": "F-IC-DESCRIPTION",
+      "companyId": "microsoft-corp",
+      "claim": "Intelligent Cloud includes public, private, and hybrid server products and cloud services such as Azure, SQL Server, Windows Server, Visual Studio, Nuance, GitHub, and enterprise services.",
+      "claimType": "fact",
+      "metric": "segment_description",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24",
+        "S-MSFT-AZURE"
+      ],
+      "locator": "FY2024 annual report reportable segments / Intelligent Cloud",
+      "quote": "Our Intelligent Cloud segment consists of our public, private, and hybrid server products and cloud services... including Azure and other cloud services; SQL Server, Windows Server, Visual Studio... Nuance and GitHub.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Issuer segment description; Azure site corroborates product universe."
+    },
+    {
+      "id": "F-MPC-DESCRIPTION",
+      "companyId": "microsoft-corp",
+      "claim": "More Personal Computing includes Windows, Devices, Gaming, Search, and news advertising offerings.",
+      "claimType": "fact",
+      "metric": "segment_description",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report reportable segments / More Personal Computing",
+      "quote": "Our More Personal Computing segment consists of products and services that put customers at the center of the experience... Windows... Devices... Gaming... Search and news advertising.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Issuer segment description."
+    },
+    {
+      "id": "F-REVENUE",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft revenue was $245.122 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "revenue",
+      "value": 245122,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report MD&A and consolidated statements of income",
+      "quote": "Revenue | $245,122 | $211,915 | 16%.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Audited annual report table, dollars in millions."
+    },
+    {
+      "id": "F-REVENUE-2023",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft revenue was $211.915 billion in fiscal 2023.",
+      "claimType": "fact",
+      "metric": "revenue",
+      "value": 211915,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2023",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report MD&A table",
+      "quote": "Revenue | $245,122 | $211,915 | 16%.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Prior-year comparative figure from FY2024 annual report."
+    },
+    {
+      "id": "F-GROSS-PROFIT",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft gross margin was $171.008 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "gross_profit",
+      "value": 171008,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report consolidated statements of income",
+      "quote": "Gross margin 171,008 146,052 135,620.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Annual report labels this row gross margin; modeled here as gross profit dollars."
+    },
+    {
+      "id": "F-OPERATING-INCOME",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft operating income was $109.433 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "operating_income",
+      "value": 109433,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report MD&A and consolidated statements of income",
+      "quote": "Operating income | $109,433 | $88,523 | 24%.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Audited annual report table, dollars in millions."
+    },
+    {
+      "id": "F-NET-INCOME",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft net income was $88.136 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "net_income",
+      "value": 88136,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report MD&A and consolidated statements of income",
+      "quote": "Net income | $88,136 | $72,361 | 22%.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Audited annual report table, dollars in millions."
+    },
+    {
+      "id": "F-CFO",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft net cash from operations was $118.548 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "cash_flow",
+      "value": 118548,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report consolidated statements of cash flows",
+      "quote": "Net cash from operations 118,548 87,582 89,035.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Audited annual report cash-flow statement, dollars in millions."
+    },
+    {
+      "id": "F-CAPEX",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft additions to property and equipment were $44.477 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "cash_flow",
+      "value": 44477,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report consolidated statements of cash flows",
+      "quote": "Additions to property and equipment (44,477) (28,107) (23,886).",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Cash-flow statement investing outflow; value stored as positive outflow for formulas."
+    },
+    {
+      "id": "F-CASH",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft cash and cash equivalents were $18.315 billion at June 30, 2024.",
+      "claimType": "fact",
+      "metric": "cash",
+      "value": 18315,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report consolidated balance sheets",
+      "quote": "Cash and cash equivalents $18,315 $34,704.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Balance sheet, dollars in millions."
+    },
+    {
+      "id": "F-SHORT-TERM-INVESTMENTS",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft short-term investments were $57.228 billion at June 30, 2024.",
+      "claimType": "fact",
+      "metric": "cash",
+      "value": 57228,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report consolidated balance sheets",
+      "quote": "Short-term investments 57,228 76,558.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Balance sheet, dollars in millions."
+    },
+    {
+      "id": "F-CASH-AND-STI",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft cash, cash equivalents, and short-term investments totaled $75.543 billion at June 30, 2024.",
+      "claimType": "fact",
+      "metric": "cash",
+      "value": 75543,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report liquidity section and consolidated balance sheets",
+      "quote": "Cash, cash equivalents, and short-term investments totaled $75.5 billion... Total cash, cash equivalents, and short-term investments 75,543.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Balance sheet total, dollars in millions."
+    },
+    {
+      "id": "F-TOTAL-DEBT",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft total debt was $44.937 billion at June 30, 2024.",
+      "claimType": "fact",
+      "metric": "debt",
+      "value": 44937,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report debt note",
+      "quote": "Total debt 44,937 47,237.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Debt note, dollars in millions."
+    },
+    {
+      "id": "F-PBP-REVENUE",
+      "companyId": "microsoft-corp",
+      "claim": "Productivity and Business Processes revenue was $77.728 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "segment_revenue",
+      "value": 77728,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report segment results",
+      "quote": "Productivity and Business Processes | $77,728.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Segment revenue, dollars in millions."
+    },
+    {
+      "id": "F-IC-REVENUE",
+      "companyId": "microsoft-corp",
+      "claim": "Intelligent Cloud revenue was $105.362 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "segment_revenue",
+      "value": 105362,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report segment results",
+      "quote": "Intelligent Cloud | 105,362.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Segment revenue, dollars in millions."
+    },
+    {
+      "id": "F-MPC-REVENUE",
+      "companyId": "microsoft-corp",
+      "claim": "More Personal Computing revenue was $62.032 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "segment_revenue",
+      "value": 62032,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report segment results",
+      "quote": "More Personal Computing | 62,032.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Segment revenue, dollars in millions."
+    },
+    {
+      "id": "F-US-REVENUE",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft United States revenue was $124.704 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "geography_revenue",
+      "value": 124704,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report revenue by geography",
+      "quote": "United States (a) | $124,704.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Geographic revenue, dollars in millions."
+    },
+    {
+      "id": "F-OTHER-COUNTRIES-REVENUE",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft revenue from other countries was $120.418 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "geography_revenue",
+      "value": 120418,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report revenue by geography",
+      "quote": "Other countries | 120,418.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Geographic revenue, dollars in millions."
+    },
+    {
+      "id": "F-DIVIDENDS-PAID",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft paid $21.771 billion of common stock cash dividends in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "capital_allocation",
+      "value": 21771,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report consolidated statements of cash flows",
+      "quote": "Common stock cash dividends paid (21,771).",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Financing cash flow, dollars in millions."
+    },
+    {
+      "id": "F-BUYBACKS",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft used $17.254 billion for common stock repurchases in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "capital_allocation",
+      "value": 17254,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report consolidated statements of cash flows",
+      "quote": "Common stock repurchased (17,254).",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Cash-flow statement amount includes common stock repurchases, dollars in millions."
+    },
+    {
+      "id": "F-DILUTED-EPS",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft diluted earnings per share were $11.80 in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "eps",
+      "value": 11.8,
+      "unit": "USD per share",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report MD&A and EPS note",
+      "quote": "Diluted earnings per share | 11.80 | 9.68 | 22%.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Annual report EPS table."
+    },
+    {
+      "id": "F-DILUTED-SHARES",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft diluted common stock and common stock equivalents were 7.469 billion shares in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "share_count",
+      "value": 7469,
+      "unit": "shares millions",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report EPS note",
+      "quote": "Common stock and common stock equivalents (C) | 7,469.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Shares in millions."
+    },
+    {
+      "id": "F-RD-EXPENSE",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft research and development expense was $29.510 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "research_and_development",
+      "value": 29510,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report operating expenses table",
+      "quote": "Research and development | $29,510 | $27,195 | 9%.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Operating expense table, dollars in millions."
+    },
+    {
+      "id": "F-EMPLOYEES",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft employed approximately 228,000 full-time people as of June 30, 2024.",
+      "claimType": "fact",
+      "metric": "employees",
+      "value": 228000,
+      "unit": "people",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report human capital resources",
+      "quote": "As of June 30, 2024, we employed approximately 228,000 people on a full-time basis...",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Company-reported headcount."
+    },
+    {
+      "id": "F-CEO",
+      "companyId": "microsoft-corp",
+      "claim": "Satya Nadella was Microsoft's Chairman and Chief Executive Officer in the FY2024 annual report.",
+      "claimType": "fact",
+      "metric": "management",
+      "value": "Satya Nadella",
+      "period": "2024-10-18",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report shareholder letter signature block",
+      "quote": "Satya Nadella, Chairman and Chief Executive Officer, October 18, 2024.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Company annual report leadership statement."
+    },
+    {
+      "id": "F-ACTIVISION-ACQUISITION",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft completed the Activision Blizzard acquisition on October 13, 2023 for a total purchase price of $75.4 billion, consisting primarily of cash.",
+      "claimType": "fact",
+      "metric": "capital_allocation",
+      "value": 75.4,
+      "unit": "USD billions",
+      "currency": "USD",
+      "period": "2023-10-13",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report Note 8 - Business Combinations",
+      "quote": "On October 13, 2023, we completed our acquisition of Activision Blizzard for a total purchase price of $75.4 billion, consisting primarily of cash.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Business combination note."
+    },
+    {
+      "id": "F-UNEARNED-REVENUE",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft unearned revenue balance was $60.184 billion at June 30, 2024.",
+      "claimType": "fact",
+      "metric": "contract_liability",
+      "value": 60184,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report Note 13 - Unearned Revenue",
+      "quote": "Balance, end of period | $60,184.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Contract liability, dollars in millions."
+    },
+    {
+      "id": "F-RPO",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft revenue allocated to remaining performance obligations was $275 billion as of June 30, 2024, including $269 billion related to the commercial portion of revenue.",
+      "claimType": "fact",
+      "metric": "remaining_performance_obligations",
+      "value": 275000,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "2024-06-30",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report Note 13 - Unearned Revenue",
+      "quote": "Revenue allocated to remaining performance obligations... was $275 billion as of June 30, 2024, of which $269 billion is related to the commercial portion of revenue.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Contracted/future-recognized revenue figure."
+    },
+    {
+      "id": "F-INDUSTRY-RISK",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft describes its industry as dynamic and highly competitive, with frequent changes in technologies and business models.",
+      "claimType": "fact",
+      "metric": "risk",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report MD&A / Industry Trends",
+      "quote": "Our industry is dynamic and highly competitive, with frequent changes in both technologies and business models.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Issuer risk framing."
+    },
+    {
+      "id": "F-FX-RISK",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft's international revenue and expenses expose it to foreign exchange effects.",
+      "claimType": "fact",
+      "metric": "risk",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report MD&A economic conditions",
+      "quote": "Our international operations provide a significant portion of our total revenue and expenses. Many of these revenue and expenses are denominated in currencies other than the U.S. dollar.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Issuer risk statement."
+    },
+    {
+      "id": "F-CAPEX-OUTLOOK",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft expects capital expenditures to increase in coming years to support growth in cloud offerings and AI investments.",
+      "claimType": "estimate",
+      "metric": "capital_expenditure_outlook",
+      "period": "FY2024 outlook",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "FY2024 annual report material cash requirements",
+      "quote": "We expect capital expenditures to increase in coming years to support growth in our cloud offerings and our investments in AI infrastructure and training costs.",
+      "confidence": "medium",
+      "reviewStatus": "unreviewed",
+      "notes": "Issuer forward-looking estimate; not presented as historical fact."
+    },
+    {
+      "id": "F-DURABILITY-INFERENCE",
+      "companyId": "microsoft-corp",
+      "claim": "The combination of large RPO, unearned revenue, and broad segment participation supports an inference that a meaningful portion of Microsoft's business has recurring or contracted characteristics.",
+      "claimType": "inference",
+      "metric": "business_quality",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "Derived analyst inference from FY2024 annual report segment and RPO disclosures",
+      "quote": "Inference from F-RPO, F-UNEARNED-REVENUE, F-PBP-DESCRIPTION, F-IC-DESCRIPTION, and F-MPC-DESCRIPTION; no source is cited as directly saying 'durable'.",
+      "confidence": "medium",
+      "reviewStatus": "unreviewed",
+      "notes": "Explicit inference; not a directly stated issuer claim."
+    },
+    {
+      "id": "F-BUSINESS-QUALITY-OPINION",
+      "companyId": "microsoft-corp",
+      "claim": "A conservative analyst could view Microsoft as a high-quality business, but that is an opinion dependent on price, durability assumptions, and future execution.",
+      "claimType": "opinion",
+      "metric": "business_quality_opinion",
+      "period": "FY2024 analysis",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "Analyst opinion based on reviewed facts and derived values",
+      "quote": "Opinion layer; sources support inputs but do not directly state the judgment.",
+      "confidence": "medium",
+      "reviewStatus": "unreviewed",
+      "notes": "Explicit opinion; not a fact."
+    }
+  ],
+  "derivedFormulas": [
+    {
+      "id": "D-REVENUE-GROWTH",
+      "companyId": "microsoft-corp",
+      "metric": "revenue_growth",
+      "claimTemplate": "Microsoft FY2024 revenue growth was {value} versus FY2023.",
+      "operation": "ratio_minus_one",
+      "formula": "F-REVENUE / F-REVENUE-2023 - 1",
+      "inputFactIds": [
+        "F-REVENUE",
+        "F-REVENUE-2023"
+      ],
+      "unit": "percent",
+      "period": "FY2024 vs FY2023",
+      "precision": 4,
+      "confidence": "high",
+      "notes": "Revenue growth computed from annual-report revenue values."
+    },
+    {
+      "id": "D-GROSS-MARGIN",
+      "companyId": "microsoft-corp",
+      "metric": "gross_margin",
+      "claimTemplate": "Microsoft FY2024 gross margin was {value}.",
+      "operation": "ratio",
+      "formula": "F-GROSS-PROFIT / F-REVENUE",
+      "inputFactIds": [
+        "F-GROSS-PROFIT",
+        "F-REVENUE"
+      ],
+      "unit": "percent",
+      "period": "FY2024",
+      "precision": 4,
+      "confidence": "high",
+      "notes": "Uses annual-report gross margin dollars divided by revenue."
+    },
+    {
+      "id": "D-OPERATING-MARGIN",
+      "companyId": "microsoft-corp",
+      "metric": "operating_margin",
+      "claimTemplate": "Microsoft FY2024 operating margin was {value}.",
+      "operation": "ratio",
+      "formula": "F-OPERATING-INCOME / F-REVENUE",
+      "inputFactIds": [
+        "F-OPERATING-INCOME",
+        "F-REVENUE"
+      ],
+      "unit": "percent",
+      "period": "FY2024",
+      "precision": 4,
+      "confidence": "high",
+      "notes": "Uses operating income divided by revenue."
+    },
+    {
+      "id": "D-FCF",
+      "companyId": "microsoft-corp",
+      "metric": "free_cash_flow",
+      "claimTemplate": "Microsoft FY2024 free cash flow, defined here as operating cash flow minus additions to property and equipment, was {value}.",
+      "operation": "difference",
+      "formula": "F-CFO - F-CAPEX",
+      "inputFactIds": [
+        "F-CFO",
+        "F-CAPEX"
+      ],
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "precision": 0,
+      "confidence": "high",
+      "notes": "Boring FCF proxy; definition disclosed in formula."
+    },
+    {
+      "id": "D-FCF-MARGIN",
+      "companyId": "microsoft-corp",
+      "metric": "free_cash_flow_margin",
+      "claimTemplate": "Microsoft FY2024 free cash flow margin was {value} under the workflow's FCF definition.",
+      "operation": "ratio",
+      "formula": "D-FCF / F-REVENUE",
+      "inputFactIds": [
+        "D-FCF",
+        "F-REVENUE"
+      ],
+      "unit": "percent",
+      "period": "FY2024",
+      "precision": 4,
+      "confidence": "high",
+      "notes": "Uses derived FCF divided by revenue."
+    },
+    {
+      "id": "D-NET-CASH",
+      "companyId": "microsoft-corp",
+      "metric": "net_cash",
+      "claimTemplate": "Microsoft net cash, defined as cash plus short-term investments minus total debt, was {value} at June 30, 2024.",
+      "operation": "difference",
+      "formula": "F-CASH-AND-STI - F-TOTAL-DEBT",
+      "inputFactIds": [
+        "F-CASH-AND-STI",
+        "F-TOTAL-DEBT"
+      ],
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "2024-06-30",
+      "precision": 0,
+      "confidence": "high",
+      "notes": "Simple balance-sheet net cash definition."
+    },
+    {
+      "id": "D-PBP-REVENUE-MIX",
+      "companyId": "microsoft-corp",
+      "metric": "segment_revenue_mix",
+      "claimTemplate": "Productivity and Business Processes was {value} of Microsoft FY2024 revenue.",
+      "operation": "ratio",
+      "formula": "F-PBP-REVENUE / F-REVENUE",
+      "inputFactIds": [
+        "F-PBP-REVENUE",
+        "F-REVENUE"
+      ],
+      "unit": "percent",
+      "period": "FY2024",
+      "precision": 4,
+      "confidence": "high",
+      "notes": "Segment mix computed from annual-report values."
+    },
+    {
+      "id": "D-IC-REVENUE-MIX",
+      "companyId": "microsoft-corp",
+      "metric": "segment_revenue_mix",
+      "claimTemplate": "Intelligent Cloud was {value} of Microsoft FY2024 revenue.",
+      "operation": "ratio",
+      "formula": "F-IC-REVENUE / F-REVENUE",
+      "inputFactIds": [
+        "F-IC-REVENUE",
+        "F-REVENUE"
+      ],
+      "unit": "percent",
+      "period": "FY2024",
+      "precision": 4,
+      "confidence": "high",
+      "notes": "Segment mix computed from annual-report values."
+    },
+    {
+      "id": "D-MPC-REVENUE-MIX",
+      "companyId": "microsoft-corp",
+      "metric": "segment_revenue_mix",
+      "claimTemplate": "More Personal Computing was {value} of Microsoft FY2024 revenue.",
+      "operation": "ratio",
+      "formula": "F-MPC-REVENUE / F-REVENUE",
+      "inputFactIds": [
+        "F-MPC-REVENUE",
+        "F-REVENUE"
+      ],
+      "unit": "percent",
+      "period": "FY2024",
+      "precision": 4,
+      "confidence": "high",
+      "notes": "Segment mix computed from annual-report values."
+    },
+    {
+      "id": "D-US-REVENUE-MIX",
+      "companyId": "microsoft-corp",
+      "metric": "geography_revenue_mix",
+      "claimTemplate": "United States revenue was {value} of Microsoft FY2024 revenue.",
+      "operation": "ratio",
+      "formula": "F-US-REVENUE / F-REVENUE",
+      "inputFactIds": [
+        "F-US-REVENUE",
+        "F-REVENUE"
+      ],
+      "unit": "percent",
+      "period": "FY2024",
+      "precision": 4,
+      "confidence": "high",
+      "notes": "Geographic mix computed from annual-report values."
+    }
+  ],
+  "synthesisClaims": [
+    {
+      "id": "C-BUSINESS-SUMMARY",
+      "companyId": "microsoft-corp",
+      "claim": "Microsoft is a diversified software, cloud, productivity, gaming, devices, and advertising company. Its FY2024 economics were anchored by $245.122 billion of revenue, high gross and operating margins, large operating cash flow, and three official reporting segments. The strongest source-supported view is that Microsoft combines scale, cloud/software economics, and substantial contracted or deferred revenue; claims about durability remain analytical inference rather than issuer-stated fact.",
+      "claimType": "synthesis",
+      "metric": "business_summary",
+      "period": "FY2024 analysis",
+      "sourceIds": [
+        "S-MSFT-AR24",
+        "S-SEC-SUBMISSIONS",
+        "S-MSFT-IR"
+      ],
+      "locator": "Synthesis of reviewed facts and derived values",
+      "quote": "Synthesis from CIK/ticker identity, business description, financial statements, segment tables, RPO, and derived margin facts.",
+      "confidence": "medium",
+      "reviewStatus": "unreviewed",
+      "notes": "Readable top-layer synthesis; evidence drawer lists exact fact and source IDs."
+    },
+    {
+      "id": "C-BUFFETT-JUDGMENT",
+      "companyId": "microsoft-corp",
+      "claim": "Buffett-style judgment: Microsoft has many characteristics an owner-oriented analyst likes--large profits, strong cash generation, broad product ecosystems, and substantial recurring or contracted revenue indicators--but the workflow stops short of a buy/avoid conclusion because it has not introduced market price, normalized reinvestment needs, or a margin-of-safety calculation.",
+      "claimType": "synthesis",
+      "metric": "buffett_style_judgment",
+      "period": "FY2024 analysis",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "Synthesis of financial, business-quality, durability, risk, and valuation-input facts",
+      "quote": "Synthesis layer; sources support inputs but do not directly state the investment judgment.",
+      "confidence": "medium",
+      "reviewStatus": "unreviewed",
+      "notes": "Explicit synthesis/opinion boundary; not a fact and not investment advice."
+    }
+  ],
+  "sourceGateExamples": [
+    {
+      "id": "F-GATE-UNSUPPORTED",
+      "companyId": "microsoft-corp",
+      "claim": "Unsupported example: Microsoft is unquestionably undervalued.",
+      "claimType": "fact",
+      "metric": "valuation",
+      "sourceIds": [],
+      "locator": "No source",
+      "quote": "No source provided.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Intentional unsupported claim used to verify source gate rejection."
+    },
+    {
+      "id": "F-GATE-WEAK-FINANCIAL",
+      "companyId": "microsoft-corp",
+      "claim": "Weak-source example: Microsoft revenue was $245.122 billion in fiscal 2024.",
+      "claimType": "fact",
+      "metric": "revenue",
+      "value": 245122,
+      "unit": "USD millions",
+      "currency": "USD",
+      "period": "FY2024",
+      "sourceIds": [
+        "S-RANDOM-BLOG"
+      ],
+      "locator": "Unverified blog post",
+      "quote": "A blog repeats a revenue number without primary-source linkage.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "Intentional weak financial sourcing used to verify source gate downgrade."
+    },
+    {
+      "id": "F-GATE-INFERENCE-AS-FACT",
+      "companyId": "microsoft-corp",
+      "claim": "Overbroad example: Microsoft has a permanent moat.",
+      "claimType": "fact",
+      "metric": "business_quality",
+      "period": "FY2024 analysis",
+      "sourceIds": [
+        "S-MSFT-AR24"
+      ],
+      "locator": "Analyst statement without direct source support",
+      "quote": "The source supports inputs but does not directly claim a permanent moat.",
+      "confidence": "high",
+      "reviewStatus": "unreviewed",
+      "notes": "This is an inference/opinion presented as fact and should be rejected."
+    }
+  ]
+}

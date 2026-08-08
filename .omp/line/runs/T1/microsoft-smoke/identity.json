@@ -1,0 +1,13 @@
+{
+  "ambiguity": [],
+  "canonicalName": "Microsoft Corporation",
+  "cik": "0000789019",
+  "companyId": "microsoft-corp",
+  "confidence": "confirmed",
+  "exchange": "Nasdaq",
+  "input": "MSFT",
+  "investorRelationsUrl": "https://www.microsoft.com/en-us/Investor",
+  "matchKind": "ticker",
+  "officialDomain": "microsoft.com",
+  "ticker": "MSFT"
+}

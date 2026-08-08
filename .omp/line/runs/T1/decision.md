@@ -1,0 +1,22 @@
+# Decision
+
+Implemented the first Company Research Line as a deterministic, fixture-backed Python 3 workflow using only the standard library.
+
+## Why this approach
+
+- The repository had schemas, a template, and docs but no executable substrate. A single inspectable module is the smallest complete cutover from specification to runnable workflow.
+- A local Microsoft FY2024 fixture keeps the first implementation auditable: every source, fact, locator, quote, period, unit, and currency is visible in one file rather than hidden behind network scraping or LLM extraction.
+- The source gate is rule-based and boring: it checks source existence, claim type, source tier, safe-for purpose, financial period/unit requirements, derived-value formulas, and inference-as-fact overreach.
+- The report renderer loads `templates/company-report.md` directly and fills all placeholders, preserving the readable prose plus collapsible evidence-drawer shape already chosen for the project.
+
+## Tradeoffs
+
+- This does not yet crawl or extract live filings. That is intentional: live collection before a trusted data model would make failures harder to inspect.
+- The fixture has hand-curated official/company-linked evidence. It proves the contract and creates a target for future automation to reproduce.
+- The schema validation in the workflow is lightweight and focused on the existing schema shapes; no third-party JSON Schema dependency was introduced.
+
+## Alternatives rejected
+
+- Adding a package manager and external validation/rendering libraries was rejected because the first repo state is empty and should stay easy to run with system Python.
+- Building a scraper first was rejected because the task emphasizes source-grounded correctness and inspectability before automation complexity.
+- Rendering an ad hoc report was rejected because the acceptance criterion requires using `templates/company-report.md`.

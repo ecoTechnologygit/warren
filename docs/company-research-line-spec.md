@@ -183,3 +183,13 @@ The first implementation is useful when it can produce one company dossier with:
 - a readable report with collapsible evidence drawers
 - explicit distinction between fact, inference, estimate, opinion, and derived value
 - a review checklist showing pass/fail for provenance quality
+
+## First local implementation
+
+The first executable implementation is `src/company_research_line.py`. It is intentionally fixture-backed and deterministic:
+
+```bash
+python3 -m src.company_research_line MSFT --output out/microsoft
+```
+
+It currently publishes `identity.json`, `source_map.json`, `facts.json`, `derived_values.json`, `source_gate.json`, and `company_report.md`. The Microsoft FY2024 fixture in `tests/fixtures/microsoft_2024.json` is the focused public-company verification case. It uses official/company-linked sources and includes intentional weak/unsupported examples so the source gate exercises pass, downgrade, and reject paths.

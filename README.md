@@ -22,6 +22,29 @@ intake -> identity resolution -> source map -> fact extraction -> source gate ->
 - Prefer fewer high-confidence claims over many weak claims.
 - Make source quality visible to the reader.
 
+## First executable workflow
+
+Run the local fixture-backed dossier builder with Python 3:
+
+```bash
+python3 -m src.company_research_line MSFT --output out/microsoft
+```
+
+The input may be a company name, official domain, ticker, or investor-relations URL when the fixture contains a matching identity hint. The command writes:
+
+- `identity.json` — canonical identity, match kind, confidence, and ambiguity notes.
+- `source_map.json` — source records using `schemas/source.schema.json`.
+- `facts.json` — reviewed facts, derived values, inferences, estimates, opinions, and synthesis claims using `schemas/fact.schema.json`.
+- `derived_values.json` — formula-backed derived values with `inputFactIds`.
+- `source_gate.json` — pass/downgrade/reject source-gate decisions.
+- `company_report.md` — Markdown rendered from `templates/company-report.md` with collapsible evidence drawers.
+
+Focused verification:
+
+```bash
+python3 -m unittest tests.test_company_research_line
+```
+
 ## Initial artifacts
 
 - `docs/company-research-line-spec.md` — operating model for the research line.

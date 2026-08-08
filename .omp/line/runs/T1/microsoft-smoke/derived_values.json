@@ -1,0 +1,234 @@
+[
+  {
+    "claim": "Microsoft FY2024 revenue growth was 15.67% (FY2024 vs FY2023) versus FY2023.",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "formula": "F-REVENUE / F-REVENUE-2023 - 1",
+    "id": "D-REVENUE-GROWTH",
+    "inputFactIds": [
+      "F-REVENUE",
+      "F-REVENUE-2023"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "revenue_growth",
+    "notes": "Revenue growth computed from annual-report revenue values. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024 vs FY2023",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "percent",
+    "value": 0.1567
+  },
+  {
+    "claim": "Microsoft FY2024 gross margin was 69.76% (FY2024).",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "formula": "F-GROSS-PROFIT / F-REVENUE",
+    "id": "D-GROSS-MARGIN",
+    "inputFactIds": [
+      "F-GROSS-PROFIT",
+      "F-REVENUE"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "gross_margin",
+    "notes": "Uses annual-report gross margin dollars divided by revenue. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "percent",
+    "value": 0.6976
+  },
+  {
+    "claim": "Microsoft FY2024 operating margin was 44.64% (FY2024).",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "formula": "F-OPERATING-INCOME / F-REVENUE",
+    "id": "D-OPERATING-MARGIN",
+    "inputFactIds": [
+      "F-OPERATING-INCOME",
+      "F-REVENUE"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "operating_margin",
+    "notes": "Uses operating income divided by revenue. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "percent",
+    "value": 0.4464
+  },
+  {
+    "claim": "Microsoft FY2024 free cash flow, defined here as operating cash flow minus additions to property and equipment, was $74,071 million (FY2024).",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "currency": "USD",
+    "formula": "F-CFO - F-CAPEX",
+    "id": "D-FCF",
+    "inputFactIds": [
+      "F-CFO",
+      "F-CAPEX"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "free_cash_flow",
+    "notes": "Boring FCF proxy; definition disclosed in formula. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "USD millions",
+    "value": 74071.0
+  },
+  {
+    "claim": "Microsoft FY2024 free cash flow margin was 30.22% (FY2024) under the workflow's FCF definition.",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "formula": "D-FCF / F-REVENUE",
+    "id": "D-FCF-MARGIN",
+    "inputFactIds": [
+      "D-FCF",
+      "F-REVENUE"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "free_cash_flow_margin",
+    "notes": "Uses derived FCF divided by revenue. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "percent",
+    "value": 0.3022
+  },
+  {
+    "claim": "Microsoft net cash, defined as cash plus short-term investments minus total debt, was $30,606 million (2024-06-30) at June 30, 2024.",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "currency": "USD",
+    "formula": "F-CASH-AND-STI - F-TOTAL-DEBT",
+    "id": "D-NET-CASH",
+    "inputFactIds": [
+      "F-CASH-AND-STI",
+      "F-TOTAL-DEBT"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "net_cash",
+    "notes": "Simple balance-sheet net cash definition. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "2024-06-30",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "USD millions",
+    "value": 30606.0
+  },
+  {
+    "claim": "Productivity and Business Processes was 31.71% (FY2024) of Microsoft FY2024 revenue.",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "formula": "F-PBP-REVENUE / F-REVENUE",
+    "id": "D-PBP-REVENUE-MIX",
+    "inputFactIds": [
+      "F-PBP-REVENUE",
+      "F-REVENUE"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "segment_revenue_mix",
+    "notes": "Segment mix computed from annual-report values. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "percent",
+    "value": 0.3171
+  },
+  {
+    "claim": "Intelligent Cloud was 42.98% (FY2024) of Microsoft FY2024 revenue.",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "formula": "F-IC-REVENUE / F-REVENUE",
+    "id": "D-IC-REVENUE-MIX",
+    "inputFactIds": [
+      "F-IC-REVENUE",
+      "F-REVENUE"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "segment_revenue_mix",
+    "notes": "Segment mix computed from annual-report values. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "percent",
+    "value": 0.4298
+  },
+  {
+    "claim": "More Personal Computing was 25.31% (FY2024) of Microsoft FY2024 revenue.",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "formula": "F-MPC-REVENUE / F-REVENUE",
+    "id": "D-MPC-REVENUE-MIX",
+    "inputFactIds": [
+      "F-MPC-REVENUE",
+      "F-REVENUE"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "segment_revenue_mix",
+    "notes": "Segment mix computed from annual-report values. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "percent",
+    "value": 0.2531
+  },
+  {
+    "claim": "United States revenue was 50.87% (FY2024) of Microsoft FY2024 revenue.",
+    "claimType": "derived",
+    "companyId": "microsoft-corp",
+    "confidence": "high",
+    "formula": "F-US-REVENUE / F-REVENUE",
+    "id": "D-US-REVENUE-MIX",
+    "inputFactIds": [
+      "F-US-REVENUE",
+      "F-REVENUE"
+    ],
+    "locator": "Derived by Warren Company Research Line from input fact IDs.",
+    "metric": "geography_revenue_mix",
+    "notes": "Geographic mix computed from annual-report values. Source gate: Directly supported by acceptable source tier for this claim type.",
+    "period": "FY2024",
+    "quote": "Computed value; see formula and inputFactIds.",
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ],
+    "unit": "percent",
+    "value": 0.5087
+  }
+]

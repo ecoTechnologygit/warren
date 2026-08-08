@@ -1,0 +1,692 @@
+[
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-LEGAL-NAME",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-SEC-SUBMISSIONS",
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-TICKER",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-SEC-SUBMISSIONS",
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-CIK",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-SEC-SUBMISSIONS"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-EXCHANGE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-SEC-SUBMISSIONS",
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-DOMAIN",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-IR",
+      "S-MSFT-ABOUT"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-MISSION",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-BUSINESS-DESCRIPTION",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-SEGMENTS",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-PBP-DESCRIPTION",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-IC-DESCRIPTION",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24",
+      "S-MSFT-AZURE"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-MPC-DESCRIPTION",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-REVENUE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-REVENUE-2023",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-GROSS-PROFIT",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-OPERATING-INCOME",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-NET-INCOME",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-CFO",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-CAPEX",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-CASH",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-SHORT-TERM-INVESTMENTS",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-CASH-AND-STI",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-TOTAL-DEBT",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-PBP-REVENUE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-IC-REVENUE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-MPC-REVENUE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-US-REVENUE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-OTHER-COUNTRIES-REVENUE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-DIVIDENDS-PAID",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-BUYBACKS",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-DILUTED-EPS",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-DILUTED-SHARES",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-RD-EXPENSE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-EMPLOYEES",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-CEO",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-ACTIVISION-ACQUISITION",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-UNEARNED-REVENUE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-RPO",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-INDUSTRY-RISK",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-FX-RISK",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "estimate",
+    "confidence": "medium",
+    "id": "F-CAPEX-OUTLOOK",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "inference",
+    "confidence": "medium",
+    "id": "F-DURABILITY-INFERENCE",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "opinion",
+    "confidence": "medium",
+    "id": "F-BUSINESS-QUALITY-OPINION",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-REVENUE-GROWTH",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-GROSS-MARGIN",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-OPERATING-MARGIN",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-FCF",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-FCF-MARGIN",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-NET-CASH",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-PBP-REVENUE-MIX",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-IC-REVENUE-MIX",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-MPC-REVENUE-MIX",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "derived",
+    "confidence": "high",
+    "id": "D-US-REVENUE-MIX",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "synthesis",
+    "confidence": "medium",
+    "id": "C-BUSINESS-SUMMARY",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24",
+      "S-SEC-SUBMISSIONS",
+      "S-MSFT-IR"
+    ]
+  },
+  {
+    "claimType": "synthesis",
+    "confidence": "medium",
+    "id": "C-BUFFETT-JUDGMENT",
+    "reasons": [
+      "Directly supported by acceptable source tier for this claim type."
+    ],
+    "reviewStatus": "passed",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-GATE-UNSUPPORTED",
+    "reasons": [
+      "Facts and estimates require direct source IDs."
+    ],
+    "reviewStatus": "rejected",
+    "sourceIds": []
+  },
+  {
+    "claimType": "fact",
+    "confidence": "low",
+    "id": "F-GATE-WEAK-FINANCIAL",
+    "reasons": [
+      "Weak or unsafe source cannot support a high-confidence claim.",
+      "Financial metric has a source not marked safe for financials: S-RANDOM-BLOG."
+    ],
+    "reviewStatus": "downgraded",
+    "sourceIds": [
+      "S-RANDOM-BLOG"
+    ]
+  },
+  {
+    "claimType": "fact",
+    "confidence": "high",
+    "id": "F-GATE-INFERENCE-AS-FACT",
+    "reasons": [
+      "Inference or opinion is presented as fact."
+    ],
+    "reviewStatus": "rejected",
+    "sourceIds": [
+      "S-MSFT-AR24"
+    ]
+  }
+]

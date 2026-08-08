@@ -1,0 +1,130 @@
+[
+  {
+    "companyId": "microsoft-corp",
+    "id": "S-MSFT-AR24",
+    "identityConfidence": "confirmed",
+    "notes": "Company-controlled annual report with audited financial statements and business description.",
+    "publishedDate": "2024-10-18",
+    "publisher": "Microsoft Corporation",
+    "reliabilityTier": "primary",
+    "retrievedAt": "2026-08-08",
+    "safeFor": [
+      "identity",
+      "financials",
+      "product",
+      "customers",
+      "geography",
+      "management",
+      "capital_allocation",
+      "risk",
+      "technology_stack"
+    ],
+    "sourceType": "annual_report",
+    "title": "Microsoft 2024 Annual Report",
+    "url": "https://www.microsoft.com/investor/reports/ar24/"
+  },
+  {
+    "companyId": "microsoft-corp",
+    "id": "S-SEC-SUBMISSIONS",
+    "identityConfidence": "confirmed",
+    "notes": "Regulator record confirming CIK, ticker, SIC, fiscal year end, and filing history.",
+    "publishedDate": "2026-08-08",
+    "publisher": "U.S. Securities and Exchange Commission",
+    "reliabilityTier": "primary",
+    "retrievedAt": "2026-08-08",
+    "safeFor": [
+      "identity",
+      "financials"
+    ],
+    "sourceType": "regulator",
+    "title": "SEC EDGAR company submissions for Microsoft Corp",
+    "url": "https://data.sec.gov/submissions/CIK0000789019.json"
+  },
+  {
+    "companyId": "microsoft-corp",
+    "id": "S-MSFT-IR",
+    "identityConfidence": "confirmed",
+    "notes": "Company investor-relations page links annual reports, SEC filings, governance pages, dividends, stock history, and investor contacts.",
+    "publishedDate": "2026-08-08",
+    "publisher": "Microsoft Corporation",
+    "reliabilityTier": "company_linked",
+    "retrievedAt": "2026-08-08",
+    "safeFor": [
+      "identity",
+      "financials",
+      "management",
+      "capital_allocation"
+    ],
+    "sourceType": "investor_relations",
+    "title": "Microsoft Investor Relations homepage",
+    "url": "https://www.microsoft.com/en-us/Investor"
+  },
+  {
+    "companyId": "microsoft-corp",
+    "id": "S-MSFT-ABOUT",
+    "identityConfidence": "confirmed",
+    "notes": "Company-controlled corporate page.",
+    "publishedDate": "2026-08-08",
+    "publisher": "Microsoft Corporation",
+    "reliabilityTier": "primary",
+    "retrievedAt": "2026-08-08",
+    "safeFor": [
+      "identity",
+      "product",
+      "management"
+    ],
+    "sourceType": "official_website",
+    "title": "About Microsoft",
+    "url": "https://www.microsoft.com/en-us/about"
+  },
+  {
+    "companyId": "microsoft-corp",
+    "id": "S-MSFT-AZURE",
+    "identityConfidence": "confirmed",
+    "notes": "Company-controlled product site for Azure cloud services.",
+    "publishedDate": "2026-08-08",
+    "publisher": "Microsoft Corporation",
+    "reliabilityTier": "primary",
+    "retrievedAt": "2026-08-08",
+    "safeFor": [
+      "product",
+      "technology_stack"
+    ],
+    "sourceType": "official_website",
+    "title": "Microsoft Azure official website",
+    "url": "https://azure.microsoft.com/en-us/"
+  },
+  {
+    "companyId": "microsoft-corp",
+    "id": "S-MSFT-GITHUB",
+    "identityConfidence": "confirmed",
+    "notes": "Company-linked code hosting presence; useful for technology stack signals, not financial claims.",
+    "publishedDate": "2026-08-08",
+    "publisher": "GitHub / Microsoft",
+    "reliabilityTier": "company_linked",
+    "retrievedAt": "2026-08-08",
+    "safeFor": [
+      "technology_stack",
+      "product"
+    ],
+    "sourceType": "official_repository",
+    "title": "Microsoft organization on GitHub",
+    "url": "https://github.com/microsoft"
+  },
+  {
+    "companyId": "microsoft-corp",
+    "id": "S-RANDOM-BLOG",
+    "identityConfidence": "ambiguous",
+    "notes": "Intentional weak-source fixture used only to exercise source-gate downgrade behavior.",
+    "publishedDate": "2024-01-01",
+    "publisher": "Example.com",
+    "reliabilityTier": "weak",
+    "retrievedAt": "2026-08-08",
+    "safeFor": [
+      "none"
+    ],
+    "sourceType": "third_party_unverified",
+    "title": "Unverified market blog example",
+    "url": "https://example.com/unverified-msft-post"
+  }
+]
