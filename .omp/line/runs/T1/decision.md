@@ -34,6 +34,6 @@ Implemented the first Company Research Line as a deterministic, fixture-backed P
 
 ## Landing rebase decision
 
-- The landing rebase was resolved without changing product behavior: after the generated `.pyc` files that blocked replay were removed, git replayed the approved T1 implementation on top of `main` cleanly.
-- Main's line gate configuration was kept as the source of truth because it is valid repository configuration added after T1 started; the rebased branch now includes `.omp/line/config.json` with the focused unit gate command.
-- No new dossier workflow scope was added during rebase; the only committed changes in this pass are run-artifact updates recording the rebase plan, decision, and handoff evidence.
+- Resolved the landing conflict in `.gitignore` by keeping both sides' additive ignores: T1's Python/local artifacts (`__pycache__/`, `*.py[cod]`, `.pytest_cache/`, `out/`) and main's local line-state database pattern (`.omp/line/state.db*`).
+- No product code, fixtures, schemas, templates, or tests were changed during this rebase-resolution pass.
+- Focused verification stayed limited to the approved unit gate and ignore-pattern checks because the task only changed `.gitignore`/run artifacts.
