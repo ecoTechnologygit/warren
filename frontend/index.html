@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A minimal memo-first workspace for automated, source-grounded financial analysis.">
+    <title>Warren — Analyst Memo</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/frontend/styles.css">
+    <script src="/frontend/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#memo">Skip to memo</a>
+
+    <header class="topbar" aria-label="Research controls">
+      <a class="brand" href="/" aria-label="Warren analyst memo home">
+        <span class="brand-mark">W</span>
+        <span>
+          <strong>Warren</strong>
+          <small>Automated financial analysis</small>
+        </span>
+      </a>
+
+      <form class="runbar" id="research-form">
+        <label class="field-label" for="company-input">Company</label>
+        <input id="company-input" name="company_input" value="MSFT" required autocomplete="off" spellcheck="false" placeholder="Ticker, CIK, or company">
+
+        <fieldset class="mode-control" aria-label="Source mode">
+          <legend>Source mode</legend>
+          <label>
+            <input type="radio" name="source_mode" value="fixture" checked>
+            <span>Fixture</span>
+          </label>
+          <label>
+            <input type="radio" name="source_mode" value="live">
+            <span>Live SEC</span>
+          </label>
+          <label>
+            <input type="radio" name="source_mode" value="omp">
+            <span>OMP Agents</span>
+          </label>
+        </fieldset>
+
+        <button class="button button-primary" type="submit" id="run-button">Run</button>
+        <button class="button button-ghost" type="button" id="stop-button" disabled>Stop</button>
+      </form>
+
+      <button class="audit-toggle" type="button" id="audit-toggle" aria-expanded="false" aria-controls="audit-panel">
+        Audit
+        <span id="audit-count">0</span>
+      </button>
+    </header>
+
+    <main class="layout" id="memo">
+      <section class="memo-shell" aria-labelledby="memo-title">
+        <div class="status-line" aria-live="polite">
+          <div class="connection" id="connection-state" data-state="idle">
+            <span></span>
+            <strong>Idle</strong>
+          </div>
+          <ol class="stage-strip" id="stage-strip" aria-label="Research progress"></ol>
+        </div>
+
+        <section class="memo-hero">
+          <p class="eyebrow">Analyst memo canvas</p>
+          <h1 id="memo-title">Focus on the analysis. Keep the audit trail one click away.</h1>
+          <p id="memo-subtitle">Enter a company and Warren will stream identity, official sources, reviewed facts, calculations, and a memo draft into this reading surface.</p>
+          <div class="summary-card" id="summary-card" hidden></div>
+        </section>
+
+        <article class="memo-document" id="memo-document" aria-live="polite">
+          <section class="memo-placeholder">
+            <span class="placeholder-rule"></span>
+            <h2>Ready to draft</h2>
+            <p>The first run starts automatically with the Microsoft fixture. Live mode uses confirmed SEC identities before collecting sources.</p>
+          </section>
+        </article>
+      </section>
+
+      <aside class="audit-panel" id="audit-panel" aria-label="Evidence and audit drawer" aria-hidden="true">
+        <div class="audit-header">
+          <div>
+            <p class="eyebrow">Audit mode</p>
+            <h2>Evidence drawer</h2>
+          </div>
+          <button class="button button-ghost" type="button" id="audit-close">Close</button>
+        </div>
+
+        <nav class="audit-tabs" aria-label="Audit sections">
+          <button type="button" class="tab is-active" data-tab="sources">Sources <span id="source-count">0</span></button>
+          <button type="button" class="tab" data-tab="facts">Facts <span id="fact-count">0</span></button>
+          <button type="button" class="tab" data-tab="gate">Gate <span id="gate-count">0</span></button>
+        </nav>
+
+        <section class="audit-section is-active" id="tab-sources" data-panel="sources">
+          <div class="empty-audit">Sources appear here after identity resolution.</div>
+        </section>
+        <section class="audit-section" id="tab-facts" data-panel="facts">
+          <div class="empty-audit">Reviewed fact and derived records appear here.</div>
+        </section>
+        <section class="audit-section" id="tab-gate" data-panel="gate">
+          <div class="empty-audit">Source-gate decisions appear here.</div>
+        </section>
+      </aside>
+    </main>
+
+    <div class="toast" id="stream-toast" role="status" aria-live="polite" hidden></div>
+    <noscript><div class="noscript-message">JavaScript is required to stream the local research memo.</div></noscript>
+  </body>
+</html>

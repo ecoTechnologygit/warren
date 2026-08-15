@@ -22,22 +22,46 @@ intake -> identity resolution -> source map -> fact extraction -> source gate ->
 - Prefer fewer high-confidence claims over many weak claims.
 - Make source quality visible to the reader.
 
-## First executable workflow
+## First executable workflows
 
-Run the local fixture-backed dossier builder with Python 3:
+Run the deterministic fixture-backed dossier builder with Python 3:
 
 ```bash
 python3 -m src.company_research_line MSFT --output out/microsoft
 ```
 
-The input may be a company name, official domain, ticker, or investor-relations URL when the fixture contains a matching identity hint. The command writes:
+Run the live official-source collector for a confirmed SEC ticker, CIK, exact SEC company title, or SEC filing URL:
+
+```bash
+python3 -m src.company_research_line MSFT --source-mode live --output out/microsoft-live
+```
+
+Live mode uses SEC company tickers, submissions, and companyfacts JSON with a deterministic extractor. Domain, investor-relations URL, product URL, and partial-name inputs are refused for source collection until they are tied to a confirmed SEC identity; the output carries the ambiguity instead of silently falling back to the Microsoft fixture.
+
+Fixture mode accepts a company name, official domain, ticker, or investor-relations URL when the fixture contains a matching identity hint. Both modes write:
 
 - `identity.json` — canonical identity, match kind, confidence, and ambiguity notes.
 - `source_map.json` — source records using `schemas/source.schema.json`.
 - `facts.json` — reviewed facts, derived values, inferences, estimates, opinions, and synthesis claims using `schemas/fact.schema.json`.
 - `derived_values.json` — formula-backed derived values with `inputFactIds`.
 - `source_gate.json` — pass/downgrade/reject source-gate decisions.
-- `company_report.md` — Markdown rendered from `templates/company-report.md` with collapsible evidence drawers.
+- `company_report.md` — Markdown report with evidence drawers or a live first-pass evidence inventory.
+
+## Local memo frontend
+
+Serve the minimal analyst-memo UI:
+
+```bash
+python3 -m src.research_frontend --port 8765
+```
+
+Open:
+
+```text
+http://127.0.0.1:8765
+```
+
+The browser connects to `/api/stream` with Server-Sent Events. The default view is a clean memo canvas; source maps, fact records, formulas, and source-gate decisions live in an Audit drawer so evidence remains available without crowding the analysis. Modes are `Fixture`, `Live SEC`, and `OMP Agents`; OMP Agents starts an `omp --mode rpc` session, streams the agent's working text back to the browser and server terminal, validates the final structured source/fact/report payload, and asks the OMP agent to repair malformed JSON up to two times before completing. The frontend has no package-manager dependency.
 
 Focused verification:
 

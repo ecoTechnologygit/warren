@@ -1,9 +1,10 @@
 """Executable Warren Company Research Line workflow.
 
-The first implementation is deliberately local and inspectable: it reads a
-company fixture, resolves one input against fixture identity hints, applies a
-small source-quality gate, computes reproducible derived values, and renders a
-Markdown report from ``templates/company-report.md``.
+The executable keeps the local fixture path for deterministic tests, and also
+has a live official-source collection seam for confirmed SEC identities. Live
+mode resolves a ticker/CIK/SEC filing URL through SEC data, collects official
+SEC submissions/companyfacts sources, extracts first-pass facts, applies the
+source-quality gate, and renders an auditable Markdown report.
 """
 
 from __future__ import annotations
@@ -12,16 +13,26 @@ import argparse
 import copy
 import json
 import math
+import os
 import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from string import Template
-from typing import Any, Iterable
+from typing import Any, Iterable, Protocol
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_FIXTURE = ROOT / "tests" / "fixtures" / "microsoft_2024.json"
 DEFAULT_TEMPLATE = ROOT / "templates" / "company-report.md"
+SEC_COMPANY_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+SEC_SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
+SEC_COMPANYFACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
+SEC_ARCHIVES_URL = "https://www.sec.gov/Archives/edgar/data/{cik_unpadded}/{accession}/{document}"
+DEFAULT_SEC_USER_AGENT = "WarrenCompanyResearchLine/0.1 research@example.invalid"
+
 
 CLAIM_TYPES = {"fact", "derived", "inference", "estimate", "opinion", "synthesis"}
 SOURCE_TYPES = {
@@ -66,7 +77,7 @@ class IdentityResolution:
     match_kind: str
     confidence: str
     ambiguity: list[str]
-    official_domain: str
+    official_domain: str | None
     ticker: str | None
     exchange: str | None
     cik: str | None
@@ -86,6 +97,510 @@ class IdentityResolution:
             "cik": self.cik,
             "investorRelationsUrl": self.investor_relations_url,
         }
+
+
+class HttpJsonClient(Protocol):
+    def get_json(self, url: str, headers: dict[str, str] | None = None) -> dict[str, Any]:
+        ...
+
+
+class SourceCollectionError(RuntimeError):
+    """Raised when deterministic live source collection cannot continue."""
+
+
+class UrllibJsonClient:
+    def __init__(self, timeout_seconds: int = 20) -> None:
+        self.timeout_seconds = timeout_seconds
+
+    def get_json(self, url: str, headers: dict[str, str] | None = None) -> dict[str, Any]:
+        request = Request(url, headers=headers or {})
+        try:
+            with urlopen(request, timeout=self.timeout_seconds) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+            raise SourceCollectionError(f"Could not fetch JSON from {url}: {exc}") from exc
+
+
+@dataclass(frozen=True)
+class SecCompany:
+    cik: str
+    name: str
+    ticker: str | None
+    exchange: str | None
+    fiscal_year_end: str | None
+    match_kind: str
+
+    @property
+    def company_id(self) -> str:
+        return f"sec-cik-{self.cik}"
+
+
+class OfficialSourceCollector:
+    def __init__(
+        self,
+        http_client: HttpJsonClient | None = None,
+        retrieved_at: str | None = None,
+        sec_user_agent: str | None = None,
+    ) -> None:
+        self.http_client = http_client or UrllibJsonClient()
+        self.retrieved_at = retrieved_at or date.today().isoformat()
+        self.sec_user_agent = sec_user_agent or os.environ.get("WARREN_SEC_USER_AGENT") or DEFAULT_SEC_USER_AGENT
+        self.headers = {
+            "User-Agent": self.sec_user_agent,
+            "Accept": "application/json",
+        }
+
+    def collect(self, company_input: str) -> tuple[IdentityResolution, dict[str, Any]]:
+        company = self.resolve_company(company_input)
+        if company is None:
+            identity = unresolved_live_identity(company_input)
+            return identity, empty_live_fixture(identity)
+
+        submissions = self.http_client.get_json(SEC_SUBMISSIONS_URL.format(cik=company.cik), self.headers)
+        company = SecCompany(
+            cik=company.cik,
+            name=str(submissions.get("name") or company.name),
+            ticker=first_string(submissions.get("tickers")) or company.ticker,
+            exchange=first_string(submissions.get("exchanges")) or company.exchange,
+            fiscal_year_end=str(submissions.get("fiscalYearEnd") or company.fiscal_year_end or ""),
+            match_kind=company.match_kind,
+        )
+        identity = IdentityResolution(
+            company_id=company.company_id,
+            canonical_name=company.name,
+            input=company_input,
+            match_kind=company.match_kind,
+            confidence="confirmed",
+            ambiguity=[],
+            official_domain=None,
+            ticker=company.ticker,
+            exchange=company.exchange,
+            cik=company.cik,
+            investor_relations_url=None,
+        )
+
+        companyfacts = self.fetch_companyfacts(company.cik)
+        sources = self.build_sources(company, submissions, include_companyfacts=companyfacts is not None)
+        facts = self.build_identity_facts(company)
+        if companyfacts is not None:
+            facts.extend(self.extract_financial_facts(company, companyfacts))
+        derived_formulas = self.build_derived_formulas(facts)
+        fixture = {
+            "identity": {
+                "companyId": identity.company_id,
+                "canonicalName": identity.canonical_name,
+                "aliases": [value for value in [company.name, company.ticker, company.cik] if value],
+                "officialDomain": None,
+                "ticker": company.ticker,
+                "exchange": company.exchange,
+                "cik": company.cik,
+                "investorRelationsUrl": None,
+            },
+            "sources": sources,
+            "facts": facts,
+            "derivedFormulas": derived_formulas,
+            "synthesisClaims": [],
+            "sourceGateExamples": [],
+        }
+        return identity, fixture
+
+    def resolve_company(self, company_input: str) -> SecCompany | None:
+        raw = company_input.strip()
+        cik_from_input = cik_from_sec_input(raw)
+        if cik_from_input:
+            return self.company_from_cik(cik_from_input, "cik" if normalize_cik(raw) else "sec_filing_url")
+
+        parsed = urlparse(raw if re.match(r"^[a-z][a-z0-9+.-]*://", raw, re.I) else f"https://{raw}")
+        if parsed.netloc and parsed.netloc.lower() not in {"www.sec.gov", "sec.gov", "data.sec.gov"} and "." in parsed.netloc:
+            return None
+
+        normalized = normalize_input(raw)
+        companies = self.http_client.get_json(SEC_COMPANY_TICKERS_URL, self.headers)
+        exact_ticker_matches: list[dict[str, Any]] = []
+        exact_name_matches: list[dict[str, Any]] = []
+        for entry in companies.values():
+            ticker = normalize_input(str(entry.get("ticker", "")))
+            title = normalize_input(str(entry.get("title", "")))
+            if normalized == ticker:
+                exact_ticker_matches.append(entry)
+            if normalized == title:
+                exact_name_matches.append(entry)
+
+        if len(exact_ticker_matches) == 1:
+            return self.company_from_ticker_entry(exact_ticker_matches[0], "ticker")
+        if len(exact_name_matches) == 1:
+            return self.company_from_ticker_entry(exact_name_matches[0], "sec_company_title")
+        return None
+
+    def company_from_cik(self, cik: str, match_kind: str) -> SecCompany:
+        submissions = self.http_client.get_json(SEC_SUBMISSIONS_URL.format(cik=cik), self.headers)
+        return SecCompany(
+            cik=cik,
+            name=str(submissions.get("name") or f"CIK {cik}"),
+            ticker=first_string(submissions.get("tickers")),
+            exchange=first_string(submissions.get("exchanges")),
+            fiscal_year_end=str(submissions.get("fiscalYearEnd") or ""),
+            match_kind=match_kind,
+        )
+
+    def company_from_ticker_entry(self, entry: dict[str, Any], match_kind: str) -> SecCompany:
+        return SecCompany(
+            cik=normalize_cik(str(entry["cik_str"])),
+            name=str(entry["title"]),
+            ticker=str(entry.get("ticker") or "") or None,
+            exchange=str(entry.get("exchange") or "") or None,
+            fiscal_year_end=None,
+            match_kind=match_kind,
+        )
+
+    def fetch_companyfacts(self, cik: str) -> dict[str, Any] | None:
+        try:
+            return self.http_client.get_json(SEC_COMPANYFACTS_URL.format(cik=cik), self.headers)
+        except SourceCollectionError:
+            return None
+
+    def build_sources(self, company: SecCompany, submissions: dict[str, Any], include_companyfacts: bool) -> list[dict[str, Any]]:
+        sources = [
+            {
+                "id": "S-SEC-SUBMISSIONS",
+                "companyId": company.company_id,
+                "title": f"SEC EDGAR company submissions for {company.name}",
+                "url": SEC_SUBMISSIONS_URL.format(cik=company.cik),
+                "publisher": "U.S. Securities and Exchange Commission",
+                "publishedDate": self.retrieved_at,
+                "retrievedAt": self.retrieved_at,
+                "sourceType": "regulator",
+                "reliabilityTier": "primary",
+                "identityConfidence": "confirmed",
+                "safeFor": ["identity", "financials"],
+                "notes": "Official SEC submissions JSON used to confirm CIK, issuer name, ticker, exchange, fiscal year end, and filing history.",
+            }
+        ]
+        latest_10k = latest_10k_filing(submissions)
+        if latest_10k:
+            sources.append(
+                {
+                    "id": "S-SEC-LATEST-10K",
+                    "companyId": company.company_id,
+                    "title": f"Latest SEC 10-K filing for {company.name}",
+                    "url": sec_filing_url(company.cik, latest_10k),
+                    "publisher": "U.S. Securities and Exchange Commission",
+                    "publishedDate": latest_10k.get("filingDate") or self.retrieved_at,
+                    "retrievedAt": self.retrieved_at,
+                    "sourceType": "official_filing",
+                    "reliabilityTier": "primary",
+                    "identityConfidence": "confirmed",
+                    "safeFor": ["identity", "financials", "product", "management", "capital_allocation", "risk"],
+                    "notes": f"Most recent 10-K in SEC submissions; accession {latest_10k.get('accessionNumber', 'unknown')}.",
+                }
+            )
+        if include_companyfacts:
+            sources.append(
+                {
+                    "id": "S-SEC-COMPANYFACTS",
+                    "companyId": company.company_id,
+                    "title": f"SEC XBRL companyfacts for {company.name}",
+                    "url": SEC_COMPANYFACTS_URL.format(cik=company.cik),
+                    "publisher": "U.S. Securities and Exchange Commission",
+                    "publishedDate": self.retrieved_at,
+                    "retrievedAt": self.retrieved_at,
+                    "sourceType": "regulator",
+                    "reliabilityTier": "primary",
+                    "identityConfidence": "confirmed",
+                    "safeFor": ["financials"],
+                    "notes": "Official SEC XBRL companyfacts JSON used for first-pass numeric financial facts.",
+                }
+            )
+        return sources
+
+    def build_identity_facts(self, company: SecCompany) -> list[dict[str, Any]]:
+        facts = [
+            {
+                "id": "F-LEGAL-NAME",
+                "companyId": company.company_id,
+                "claim": f"The SEC company identity is {company.name}.",
+                "claimType": "fact",
+                "metric": "identity",
+                "value": company.name,
+                "period": self.retrieved_at,
+                "sourceIds": ["S-SEC-SUBMISSIONS"],
+                "locator": "SEC submissions JSON field: name",
+                "quote": f"name={company.name}",
+                "confidence": "high",
+                "reviewStatus": "unreviewed",
+                "notes": "Identity extracted from the official SEC submissions endpoint.",
+            },
+            {
+                "id": "F-SEC-CIK",
+                "companyId": company.company_id,
+                "claim": f"{company.name} has SEC CIK {company.cik}.",
+                "claimType": "fact",
+                "metric": "identity",
+                "value": company.cik,
+                "period": self.retrieved_at,
+                "sourceIds": ["S-SEC-SUBMISSIONS"],
+                "locator": "SEC submissions URL and JSON CIK",
+                "quote": f"CIK{company.cik}",
+                "confidence": "high",
+                "reviewStatus": "unreviewed",
+                "notes": "CIK extracted from the official SEC submissions endpoint.",
+            },
+        ]
+        if company.ticker:
+            facts.append(
+                {
+                    "id": "F-TICKER",
+                    "companyId": company.company_id,
+                    "claim": f"{company.name} trades under ticker {company.ticker}.",
+                    "claimType": "fact",
+                    "metric": "identity",
+                    "value": company.ticker,
+                    "period": self.retrieved_at,
+                    "sourceIds": ["S-SEC-SUBMISSIONS"],
+                    "locator": "SEC submissions JSON field: tickers[0]",
+                    "quote": f"tickers[0]={company.ticker}",
+                    "confidence": "high",
+                    "reviewStatus": "unreviewed",
+                    "notes": "Ticker extracted from the official SEC submissions endpoint.",
+                }
+            )
+        if company.fiscal_year_end:
+            facts.append(
+                {
+                    "id": "F-FISCAL-YEAR-END",
+                    "companyId": company.company_id,
+                    "claim": f"{company.name}'s SEC fiscal year end is {company.fiscal_year_end}.",
+                    "claimType": "fact",
+                    "metric": "identity",
+                    "value": company.fiscal_year_end,
+                    "period": self.retrieved_at,
+                    "sourceIds": ["S-SEC-SUBMISSIONS"],
+                    "locator": "SEC submissions JSON field: fiscalYearEnd",
+                    "quote": f"fiscalYearEnd={company.fiscal_year_end}",
+                    "confidence": "high",
+                    "reviewStatus": "unreviewed",
+                    "notes": "Fiscal year end extracted from the official SEC submissions endpoint.",
+                }
+            )
+        return facts
+
+    def extract_financial_facts(self, company: SecCompany, companyfacts: dict[str, Any]) -> list[dict[str, Any]]:
+        specs = [
+            ("F-REVENUE", "revenue", "revenue", ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"]),
+            ("F-OPERATING-INCOME", "operating_income", "operating income", ["OperatingIncomeLoss"]),
+            ("F-NET-INCOME", "net_income", "net income", ["NetIncomeLoss", "ProfitLoss"]),
+            ("F-ASSETS", "assets", "assets", ["Assets"]),
+            ("F-CASH", "cash", "cash and cash equivalents", ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"]),
+        ]
+        facts: list[dict[str, Any]] = []
+        for fact_id, metric, label, tags in specs:
+            item = latest_annual_companyfact(companyfacts, tags)
+            if item is None:
+                continue
+            period = f"FY{item['fy']}" if item.get("fy") else str(item.get("end") or self.retrieved_at)
+            unit = "USD" if item["unit"] == "USD" else item["unit"]
+            value = item["value"]
+            facts.append(
+                {
+                    "id": fact_id,
+                    "companyId": company.company_id,
+                    "claim": f"{company.name} reported {label} of {format_value(value, unit, None, period)}.",
+                    "claimType": "fact",
+                    "metric": metric,
+                    "value": value,
+                    "unit": unit,
+                    "period": period,
+                    "sourceIds": ["S-SEC-COMPANYFACTS"],
+                    "locator": f"SEC companyfacts us-gaap:{item['tag']} unit:{item['unit']} form:{item.get('form', 'n/a')} accession:{item.get('accn', 'n/a')}",
+                    "quote": f"{item['tag']}={value} {item['unit']} for {period}; end={item.get('end', 'n/a')}",
+                    "confidence": "high",
+                    "reviewStatus": "unreviewed",
+                    "notes": "First-pass numeric fact extracted deterministically from official SEC companyfacts.",
+                }
+            )
+        return facts
+
+    def build_derived_formulas(self, facts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        fact_ids = {fact["id"] for fact in facts}
+        formulas: list[dict[str, Any]] = []
+        if {"F-OPERATING-INCOME", "F-REVENUE"}.issubset(fact_ids):
+            period = next(fact.get("period") for fact in facts if fact["id"] == "F-REVENUE")
+            formulas.append(
+                {
+                    "id": "D-OPERATING-MARGIN",
+                    "companyId": facts[0]["companyId"],
+                    "metric": "operating_margin",
+                    "claimTemplate": "Operating margin was {value}, calculated from SEC companyfacts.",
+                    "operation": "ratio",
+                    "formula": "F-OPERATING-INCOME / F-REVENUE",
+                    "inputFactIds": ["F-OPERATING-INCOME", "F-REVENUE"],
+                    "unit": "percent",
+                    "period": period,
+                    "confidence": "high",
+                    "notes": "Derived from SEC companyfacts inputs.",
+                }
+            )
+        if {"F-NET-INCOME", "F-REVENUE"}.issubset(fact_ids):
+            period = next(fact.get("period") for fact in facts if fact["id"] == "F-REVENUE")
+            formulas.append(
+                {
+                    "id": "D-NET-MARGIN",
+                    "companyId": facts[0]["companyId"],
+                    "metric": "net_margin",
+                    "claimTemplate": "Net margin was {value}, calculated from SEC companyfacts.",
+                    "operation": "ratio",
+                    "formula": "F-NET-INCOME / F-REVENUE",
+                    "inputFactIds": ["F-NET-INCOME", "F-REVENUE"],
+                    "unit": "percent",
+                    "period": period,
+                    "confidence": "high",
+                    "notes": "Derived from SEC companyfacts inputs.",
+                }
+            )
+        return formulas
+
+
+def unresolved_live_identity(company_input: str) -> IdentityResolution:
+    return IdentityResolution(
+        company_id="unresolved-live-input",
+        canonical_name=company_input.strip() or "Unresolved company input",
+        input=company_input,
+        match_kind="unresolved_live_identity",
+        confidence="ambiguous",
+        ambiguity=[
+            "Live source collection needs a confirmed SEC ticker, CIK, exact SEC company title, or SEC filing URL before collecting official sources.",
+            "Domain, investor-relations URL, product URL, and partial-name inputs are carried as ambiguous until an identity resolver can tie them to a legal entity.",
+        ],
+        official_domain=domain_from_input(company_input),
+        ticker=None,
+        exchange=None,
+        cik=None,
+        investor_relations_url=company_input if looks_like_url(company_input) else None,
+    )
+
+
+def empty_live_fixture(identity: IdentityResolution) -> dict[str, Any]:
+    return {
+        "identity": {
+            "companyId": identity.company_id,
+            "canonicalName": identity.canonical_name,
+            "aliases": [],
+            "officialDomain": identity.official_domain,
+            "ticker": identity.ticker,
+            "exchange": identity.exchange,
+            "cik": identity.cik,
+            "investorRelationsUrl": identity.investor_relations_url,
+        },
+        "sources": [],
+        "facts": [],
+        "derivedFormulas": [],
+        "synthesisClaims": [],
+        "sourceGateExamples": [],
+    }
+
+
+def first_string(values: Any) -> str | None:
+    if isinstance(values, list) and values:
+        value = values[0]
+        return str(value) if value is not None else None
+    return None
+
+
+def normalize_cik(value: str) -> str:
+    digits = re.sub(r"\D", "", value)
+    return digits.zfill(10) if digits else ""
+
+
+def cik_from_sec_input(value: str) -> str | None:
+    raw = value.strip()
+    if re.fullmatch(r"(?:CIK)?\d{1,10}", raw, re.I):
+        return normalize_cik(raw)
+    parsed = urlparse(raw)
+    match = re.search(r"/(?:Archives/edgar/)?data/(\d{1,10})(?:/|$)", parsed.path, re.I)
+    if match:
+        return normalize_cik(match.group(1))
+    match = re.search(r"CIK(\d{1,10})", raw, re.I)
+    if match:
+        return normalize_cik(match.group(1))
+    return None
+
+
+def looks_like_url(value: str) -> bool:
+    return bool(re.match(r"^[a-z][a-z0-9+.-]*://", value.strip(), re.I))
+
+
+def domain_from_input(value: str) -> str | None:
+    raw = value.strip()
+    parsed = urlparse(raw if looks_like_url(raw) else f"https://{raw}")
+    if parsed.netloc and "." in parsed.netloc:
+        return parsed.netloc.lower()
+    return None
+
+
+def latest_10k_filing(submissions: dict[str, Any]) -> dict[str, Any] | None:
+    recent = submissions.get("filings", {}).get("recent", {})
+    forms = recent.get("form", [])
+    accessions = recent.get("accessionNumber", [])
+    documents = recent.get("primaryDocument", [])
+    filing_dates = recent.get("filingDate", [])
+    report_dates = recent.get("reportDate", [])
+    candidates: list[dict[str, Any]] = []
+    for index, form in enumerate(forms):
+        if form != "10-K":
+            continue
+        candidates.append(
+            {
+                "form": form,
+                "accessionNumber": value_at(accessions, index),
+                "primaryDocument": value_at(documents, index),
+                "filingDate": value_at(filing_dates, index),
+                "reportDate": value_at(report_dates, index),
+            }
+        )
+    candidates.sort(key=lambda item: (item.get("filingDate") or "", item.get("reportDate") or ""), reverse=True)
+    return candidates[0] if candidates else None
+
+
+def value_at(values: Any, index: int) -> Any:
+    if isinstance(values, list) and index < len(values):
+        return values[index]
+    return None
+
+
+def sec_filing_url(cik: str, filing: dict[str, Any]) -> str:
+    accession = str(filing.get("accessionNumber") or "").replace("-", "")
+    document = str(filing.get("primaryDocument") or "index.json")
+    return SEC_ARCHIVES_URL.format(cik_unpadded=str(int(cik)), accession=accession, document=document)
+
+
+def latest_annual_companyfact(companyfacts: dict[str, Any], tags: list[str]) -> dict[str, Any] | None:
+    us_gaap = companyfacts.get("facts", {}).get("us-gaap", {})
+    candidates: list[dict[str, Any]] = []
+    for tag in tags:
+        tag_data = us_gaap.get(tag)
+        if not tag_data:
+            continue
+        for unit, entries in tag_data.get("units", {}).items():
+            for entry in entries:
+                if entry.get("form") not in {"10-K", "20-F", "40-F"}:
+                    continue
+                if entry.get("fp") and entry.get("fp") != "FY":
+                    continue
+                if "val" not in entry or not entry.get("end"):
+                    continue
+                candidates.append(
+                    {
+                        "tag": tag,
+                        "unit": unit,
+                        "value": entry["val"],
+                        "end": entry.get("end"),
+                        "fy": entry.get("fy"),
+                        "form": entry.get("form"),
+                        "accn": entry.get("accn"),
+                    }
+                )
+    candidates.sort(key=lambda item: (str(item.get("end") or ""), str(item.get("fy") or "")), reverse=True)
+    return candidates[0] if candidates else None
 
 
 def load_fixture(path: Path = DEFAULT_FIXTURE) -> dict[str, Any]:
@@ -368,10 +883,25 @@ def run_source_gate(
     return reviewed, gate_results
 
 
-def build_dossier(company_input: str, fixture_path: Path = DEFAULT_FIXTURE) -> dict[str, Any]:
-    fixture = load_fixture(fixture_path)
-    identity = resolve_identity(company_input, fixture)
+def build_dossier(
+    company_input: str,
+    fixture_path: Path = DEFAULT_FIXTURE,
+    source_mode: str = "fixture",
+    http_client: HttpJsonClient | None = None,
+    sec_user_agent: str | None = None,
+) -> dict[str, Any]:
+    if source_mode == "fixture":
+        fixture = load_fixture(fixture_path)
+        identity = resolve_identity(company_input, fixture)
+    elif source_mode == "live":
+        collector = OfficialSourceCollector(http_client=http_client, sec_user_agent=sec_user_agent)
+        identity, fixture = collector.collect(company_input)
+    else:
+        raise ValueError(f"Unsupported source mode: {source_mode}")
+    return assemble_dossier(identity, fixture)
 
+
+def assemble_dossier(identity: IdentityResolution, fixture: dict[str, Any]) -> dict[str, Any]:
     sources = copy.deepcopy(fixture["sources"])
     source_errors = [error for source in sources for error in validate_source_shape(source)]
     if source_errors:
@@ -404,6 +934,81 @@ def build_dossier(company_input: str, fixture_path: Path = DEFAULT_FIXTURE) -> d
     }
 
 
+def render_generic_report(
+    identity: IdentityResolution,
+    sources: list[dict[str, Any]],
+    facts: list[dict[str, Any]],
+    gate_examples: list[dict[str, Any]],
+) -> str:
+    sources_by_id = {source["id"]: source for source in sources}
+    lines = [
+        f"# Company Research Report: {identity.canonical_name}",
+        "",
+        "## Identity",
+        "",
+        f"- Company ID: `{identity.company_id}`",
+        f"- Input: `{identity.input}`",
+        f"- Match kind: `{identity.match_kind}`",
+        f"- Confidence: `{identity.confidence}`",
+    ]
+    if identity.ticker:
+        lines.append(f"- Ticker: `{identity.ticker}`")
+    if identity.cik:
+        lines.append(f"- SEC CIK: `{identity.cik}`")
+    if identity.official_domain:
+        lines.append(f"- Official domain candidate: `{identity.official_domain}`")
+    if identity.ambiguity:
+        lines.append("- Ambiguity:")
+        lines.extend(f"  - {note}" for note in identity.ambiguity)
+
+    lines.extend(["", "## Source inventory", ""])
+    if sources:
+        for source in sources:
+            lines.append(
+                f"- **{source['id']}** — {source['title']} ({source['sourceType']}, {source['reliabilityTier']}); "
+                f"safe for {', '.join(source['safeFor'])}. URL: {source['url']}"
+            )
+    else:
+        lines.append("Source collection did not proceed because identity is not confirmed.")
+
+    lines.extend(["", "## First-pass facts", ""])
+    if facts:
+        for fact in facts:
+            source_labels = [
+                source_label(sources_by_id[source_id])
+                for source_id in fact.get("sourceIds", [])
+                if source_id in sources_by_id
+            ]
+            lines.extend(
+                [
+                    f"- **{fact['id']}** ({fact['claimType']}, {fact.get('reviewStatus', 'unreviewed')}, confidence: {fact['confidence']}): {fact['claim']}",
+                    f"  - Sources: {', '.join(source_labels) if source_labels else 'No direct source; see claim type and notes.'}",
+                    f"  - Locator: {fact.get('locator', 'n/a')}",
+                    f"  - Quote/extraction note: {fact.get('quote', 'n/a')}",
+                ]
+            )
+            if fact.get("formula"):
+                lines.append(f"  - Formula: `{fact['formula']}` using {', '.join(fact.get('inputFactIds', []))}")
+            elif fact.get("inputFactIds"):
+                lines.append(f"  - Supporting record IDs: {', '.join(fact['inputFactIds'])}")
+            if fact.get("period") or fact.get("unit") or fact.get("currency"):
+                lines.append(
+                    f"  - Period/unit/currency: {fact.get('period', 'n/a')} / {fact.get('unit', 'n/a')} / {fact.get('currency', 'n/a')}"
+                )
+    else:
+        lines.append("No facts were extracted.")
+
+    lines.extend(["", "## Source gate", ""])
+    if gate_examples:
+        lines.extend(f"- {item['id']} {item['reviewStatus']}: {', '.join(item['reasons'])}" for item in gate_examples)
+    else:
+        passed = sum(1 for fact in facts if fact.get("reviewStatus") == "passed")
+        downgraded = sum(1 for fact in facts if fact.get("reviewStatus") == "downgraded")
+        rejected = sum(1 for fact in facts if fact.get("reviewStatus") == "rejected")
+        lines.append(f"Reviewed records: {passed} passed, {downgraded} downgraded, {rejected} rejected.")
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def render_report(
     identity: IdentityResolution,
     sources: list[dict[str, Any]],
@@ -413,6 +1018,58 @@ def render_report(
 ) -> str:
     fact_by_id = {fact["id"]: fact for fact in facts}
     sources_by_id = {source["id"]: source for source in sources}
+    required_template_ids = {
+        "C-BUSINESS-SUMMARY",
+        "C-PRODUCTS",
+        "C-BUYER",
+        "C-END-USER",
+        "C-BUSINESS-MODEL",
+        "F-BUSINESS-DESCRIPTION",
+        "F-PBP-DESCRIPTION",
+        "F-IC-DESCRIPTION",
+        "F-MPC-DESCRIPTION",
+        "F-UNEARNED-REVENUE",
+        "F-RPO",
+        "F-REVENUE",
+        "F-GROSS-PROFIT",
+        "F-OPERATING-INCOME",
+        "F-NET-INCOME",
+        "F-CFO",
+        "F-CAPEX",
+        "D-FCF",
+        "F-CASH-AND-STI",
+        "F-TOTAL-DEBT",
+        "D-NET-CASH",
+        "F-DILUTED-EPS",
+        "F-DILUTED-SHARES",
+        "D-GROSS-MARGIN",
+        "D-OPERATING-MARGIN",
+        "D-FCF-MARGIN",
+        "F-IC-REVENUE",
+        "F-PBP-REVENUE",
+        "F-MPC-REVENUE",
+        "F-US-REVENUE",
+        "F-OTHER-COUNTRIES-REVENUE",
+        "D-IC-REVENUE-MIX",
+        "D-US-REVENUE-MIX",
+        "D-PBP-REVENUE-MIX",
+        "D-MPC-REVENUE-MIX",
+        "F-RD-EXPENSE",
+        "F-INDUSTRY-RISK",
+        "F-DURABILITY-INFERENCE",
+        "F-BUSINESS-QUALITY-OPINION",
+        "F-CEO",
+        "F-DIVIDENDS-PAID",
+        "F-BUYBACKS",
+        "F-CAPEX-OUTLOOK",
+        "F-ACTIVISION-ACQUISITION",
+        "F-FX-RISK",
+        "D-REVENUE-GROWTH",
+        "C-BUFFETT-JUDGMENT",
+    }
+    if not required_template_ids.issubset(fact_by_id):
+        return render_generic_report(identity, sources, facts, gate_examples)
+
 
     def claim(fact_id: str) -> str:
         return fact_by_id[fact_id]["claim"]
@@ -559,13 +1216,15 @@ def write_outputs(dossier: dict[str, Any], output_dir: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build a source-grounded company dossier from a local fixture.")
-    parser.add_argument("company_input", help="Company name, official domain, ticker, or investor-relations URL.")
-    parser.add_argument("--fixture", type=Path, default=DEFAULT_FIXTURE, help="Path to company fixture JSON.")
+    parser = argparse.ArgumentParser(description="Build a source-grounded company dossier.")
+    parser.add_argument("company_input", help="Company name, official domain, ticker, CIK, SEC filing URL, or investor-relations URL.")
+    parser.add_argument("--fixture", type=Path, default=DEFAULT_FIXTURE, help="Path to company fixture JSON for fixture mode.")
+    parser.add_argument("--source-mode", choices=["fixture", "live"], default="fixture", help="Use the local fixture or collect official SEC sources live.")
+    parser.add_argument("--sec-user-agent", default=None, help="SEC User-Agent for live mode; defaults to WARREN_SEC_USER_AGENT or a project default.")
     parser.add_argument("--output", type=Path, default=ROOT / "out" / "company_dossier", help="Output directory.")
     args = parser.parse_args(argv)
 
-    dossier = build_dossier(args.company_input, args.fixture)
+    dossier = build_dossier(args.company_input, args.fixture, source_mode=args.source_mode, sec_user_agent=args.sec_user_agent)
     write_outputs(dossier, args.output)
     print(f"Wrote dossier for {dossier['identity']['canonicalName']} to {args.output}")
     print(f"Identity confidence: {dossier['identity']['confidence']}")
