@@ -4,7 +4,12 @@
   "gates": [
     {
       "name": "unit",
-      "cmd": "python3 -m unittest tests.test_company_research_line",
+      "cmd": "python3 -m unittest tests.test_company_research_line tests.test_line_project_graph",
+      "fast": true
+    },
+    {
+      "name": "graph-validate",
+      "cmd": "python3 -m src.line_project_graph validate",
       "fast": true
     }
   ],
