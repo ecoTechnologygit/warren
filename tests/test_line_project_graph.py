@@ -198,6 +198,23 @@ class LineProjectGraphTest(unittest.TestCase):
         self.assertNotEqual(0, bad.returncode)
         self.assertIn("dangling to endpoint: missing:node", bad.stderr)
 
+    def test_cli_validate_reports_invalid_json_graph_file(self):
+        root = self.temp_repo()
+        bad_path = root / "malformed-project-graph.json"
+        bad_path.write_text("{ not valid JSON", encoding="utf-8")
+
+        bad = subprocess.run(
+            [sys.executable, "-m", "src.line_project_graph", "--root", str(root), "validate", "--graph", str(bad_path)],
+            cwd=ROOT,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+
+        self.assertNotEqual(0, bad.returncode)
+        self.assertIn("invalid JSON", bad.stderr)
+
     def test_scout_plan_defines_read_only_parallel_slice_contracts(self):
         root = self.temp_repo()
         graph = graph_module.rebuild(root)

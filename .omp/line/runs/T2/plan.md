@@ -1,24 +1,28 @@
-# T2 Plan
+# T2 Rework #2 Plan
 
 ## Approach
 
-- Tighten `src/line_project_graph.py::validate_graph` so it enforces the generated schema shape directly with standard-library checks: required `project` and `sourceOfTruth`, no unexpected properties, optional property types, and safe non-empty string validation for edge endpoints before dangling-edge membership checks.
-- Add focused invalid-shape tests in `tests/test_line_project_graph.py` that exercise missing required fields, unexpected top-level/node/edge fields, optional field type errors, and malformed `from`/`to` values without raising `TypeError`.
-- Update `.omp/line/config.json` so the existing `unit` gate still exists but runs both `tests.test_company_research_line` and `tests.test_line_project_graph`; keep the separate `graph-validate` gate command.
-- Preserve the original T2 graph commands, generated graph artifacts, T1 flow artifacts, scout-plan output, and README command coverage.
+- Keep the existing line project graph implementation intact and only address the two reviewer-blocking items.
+- Add one focused CLI malformed-JSON regression test in `tests/test_line_project_graph.py` that exercises the `validate --graph` path through `validate_file` via `python3 -m src.line_project_graph --root <temp_repo> validate --graph <bad_path>`.
+- Regenerate graph artifacts from the current head/config so the graph source and views include the configured `unit` and `graph-validate` gates.
+- Produce committed gate evidence in `.omp/line/runs/T2/gates.txt` showing the configured gates from `.omp/line/config.json` passing:
+  - `python3 -m unittest tests.test_company_research_line tests.test_line_project_graph`
+  - `python3 -m src.line_project_graph validate`
 
-## Expected files touched
+## Files expected to touch
 
-- `src/line_project_graph.py`
 - `tests/test_line_project_graph.py`
-- `.omp/line/config.json`
-- `.omp/line/runs/T2/{plan.md,decision.md,handoff.md}`
-- Generated graph artifacts only if focused command verification rewrites them deterministically.
+- `.omp/line/graph/project-graph.json`
+- `.omp/line/graph/project-graph.md`
+- `.omp/line/graph/project-graph.mmd`
+- `.omp/line/graph/schema.json` only if deterministic rebuild updates it
+- `.omp/line/graph/scout-plan.json` / `.md` if scout plan regeneration updates them
+- `.omp/line/runs/T1/flow.json` / `.md` / `.mmd` if deterministic rebuild/render updates them
+- `.omp/line/runs/T2/plan.md`, `decision.md`, `handoff.md`, `gates.txt`
 
-## Focused verification
+## Focused verification plan
 
-- `python3 -m unittest tests.test_company_research_line tests.test_line_project_graph`
-- `python3 -m src.line_project_graph rebuild`
-- `python3 -m src.line_project_graph validate`
-- `python3 -m src.line_project_graph render`
-- `python3 -m src.line_project_graph scout-plan`
+- Run `python3 -m unittest tests.test_line_project_graph` after adding the focused malformed JSON test.
+- Run the configured `unit` gate command exactly.
+- Run graph commands needed to preserve original T2 criteria: `rebuild`, `validate`, `render`, and `scout-plan`.
+- Record the configured gate command outputs in `.omp/line/runs/T2/gates.txt`.

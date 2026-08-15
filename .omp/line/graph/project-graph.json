@@ -1240,10 +1240,10 @@
       "id": "file:tests/test_line_project_graph.py",
       "label": "test_line_project_graph.py",
       "metadata": {
-        "bytes": 10355,
-        "lines": 225,
+        "bytes": 10978,
+        "lines": 242,
         "path": "tests/test_line_project_graph.py",
-        "sha256": "089accc6af130ed85a758575a6de01f246d731ac580531073739d7f6fc5e60e1"
+        "sha256": "aa296d0f372c1fc122a3589f25ccb023d593e7c4f920aa205f3909ad44359100"
       },
       "path": "tests/test_line_project_graph.py",
       "type": "test"

@@ -1,0 +1,107 @@
+# T2 Gate Evidence
+
+Generated from current rework head in `/Users/nahomamanuel/warren/.omp/line/worktrees/T2`.
+Configured gates from `.omp/line/config.json` are recorded below and both passed.
+
+## rebuild
+
+Command: `python3 -m src.line_project_graph rebuild`
+Exit code: 0
+Duration: 0.06s
+
+stdout:
+```text
+rebuilt .omp/line/graph/project-graph.json with 63 nodes and 129 edges
+wrote .omp/line/graph/project-graph.md and .omp/line/graph/project-graph.mmd
+wrote .omp/line/runs/T1/flow.json, .omp/line/runs/T1/flow.md, and .omp/line/runs/T1/flow.mmd
+```
+
+stderr:
+```text
+<empty>
+```
+
+## validate-smoke
+
+Command: `python3 -m src.line_project_graph validate`
+Exit code: 0
+Duration: 0.04s
+
+stdout:
+```text
+graph validation passed
+```
+
+stderr:
+```text
+<empty>
+```
+
+## render
+
+Command: `python3 -m src.line_project_graph render`
+Exit code: 0
+Duration: 0.04s
+
+stdout:
+```text
+rendered graph views for 63 nodes and 129 edges
+```
+
+stderr:
+```text
+<empty>
+```
+
+## scout-plan
+
+Command: `python3 -m src.line_project_graph scout-plan`
+Exit code: 0
+Duration: 0.04s
+
+stdout:
+```text
+wrote .omp/line/graph/scout-plan.json with 5 read-only parallel scout slices
+wrote .omp/line/graph/scout-plan.md
+```
+
+stderr:
+```text
+<empty>
+```
+
+## unit
+
+Command: `python3 -m unittest tests.test_company_research_line tests.test_line_project_graph`
+Exit code: 0
+Duration: 0.35s
+
+stdout:
+```text
+<empty>
+```
+
+stderr:
+```text
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.295s
+
+OK
+```
+
+## graph-validate
+
+Command: `python3 -m src.line_project_graph validate`
+Exit code: 0
+Duration: 0.04s
+
+stdout:
+```text
+graph validation passed
+```
+
+stderr:
+```text
+<empty>
+```
