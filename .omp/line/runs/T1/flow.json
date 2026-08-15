@@ -1,0 +1,131 @@
+{
+  "description": "Backfilled per-run flow for the merged T1 company research workflow.",
+  "edges": [
+    {
+      "from": "T1:task",
+      "id": "FE-0001",
+      "to": "T1:plan",
+      "type": "follows"
+    },
+    {
+      "from": "T1:plan",
+      "id": "FE-0002",
+      "to": "T1:implementation",
+      "type": "follows"
+    },
+    {
+      "from": "T1:implementation",
+      "id": "FE-0003",
+      "to": "T1:test",
+      "type": "follows"
+    },
+    {
+      "from": "T1:test",
+      "id": "FE-0004",
+      "to": "T1:smoke",
+      "type": "follows"
+    },
+    {
+      "from": "T1:smoke",
+      "id": "FE-0005",
+      "to": "T1:gate",
+      "type": "follows"
+    },
+    {
+      "from": "T1:gate",
+      "id": "FE-0006",
+      "to": "T1:review",
+      "type": "follows"
+    },
+    {
+      "from": "T1:review",
+      "id": "FE-0007",
+      "to": "T1:decision",
+      "type": "follows"
+    },
+    {
+      "from": "T1:decision",
+      "id": "FE-0008",
+      "to": "T1:handoff",
+      "type": "follows"
+    }
+  ],
+  "runId": "T1",
+  "status": "merged",
+  "steps": [
+    {
+      "artifact": ".omp/line/runs/T1/task.md",
+      "artifactSha256": "31ca794c9aa34e6a0d2412a03510b1ec409d96e7416bec77fbf04a1bb740a3e3",
+      "id": "T1:task",
+      "label": "Task card",
+      "order": 1,
+      "type": "task"
+    },
+    {
+      "artifact": ".omp/line/runs/T1/plan.md",
+      "artifactSha256": "56a6153d307e155b93fe432d6e5f18c01a03e30299e07feed8085e3fd3771127",
+      "id": "T1:plan",
+      "label": "Builder plan",
+      "order": 2,
+      "type": "plan"
+    },
+    {
+      "artifact": "src/company_research_line.py",
+      "artifactSha256": "8daeb07b41c9aa9246ca8aff4a3f86f2fc02e9054ee457c0b58fb3ab74be1643",
+      "id": "T1:implementation",
+      "label": "Company research implementation",
+      "order": 3,
+      "type": "implementation"
+    },
+    {
+      "artifact": "tests/test_company_research_line.py",
+      "artifactSha256": "b86f4cdbb00afda7ef01bc01490f4c4917f121d78179bae5c1be7580e19d3787",
+      "id": "T1:test",
+      "label": "Focused company research tests",
+      "order": 4,
+      "type": "test"
+    },
+    {
+      "artifact": ".omp/line/runs/T1/microsoft-smoke/company_report.md",
+      "artifactSha256": "edb20a3d1203c3c6f1a129ab8f54146df702afd0317954b29ffa8c9eed7005a1",
+      "id": "T1:smoke",
+      "label": "Committed Microsoft smoke artifacts",
+      "order": 5,
+      "type": "smoke"
+    },
+    {
+      "artifact": ".omp/line/runs/T1/gates.txt",
+      "artifactSha256": "02e88fd6bb2adb13958a4abc3e8d909a609a607fa01deca7c5def2f0f7d29368",
+      "id": "T1:gate",
+      "label": "Focused unit gate",
+      "order": 6,
+      "type": "gate"
+    },
+    {
+      "artifact": ".omp/line/runs/T1/review.md",
+      "artifactSha256": "e7a102c3f1342a3488c65c52e04c6d3d18396009aa5f13e34f03dcc3ad055e6a",
+      "id": "T1:review",
+      "label": "Line review",
+      "order": 7,
+      "type": "review"
+    },
+    {
+      "artifact": ".omp/line/runs/T1/decision.md",
+      "artifactSha256": "1c71b7d746b3107c15e81a483e4ba18b57766126de964c0a2f09f3495865f0d8",
+      "id": "T1:decision",
+      "label": "Decision record",
+      "order": 8,
+      "type": "decision"
+    },
+    {
+      "artifact": ".omp/line/runs/T1/handoff.md",
+      "artifactSha256": "fec6dd655ccfc51ac1d6e76f0e846235e06f4bc33a571ac190500f970616b329",
+      "id": "T1:handoff",
+      "label": "Handoff",
+      "order": 9,
+      "type": "handoff"
+    }
+  ],
+  "title": "T1 \u2014 Build first source-grounded company dossier workflow",
+  "version": 1
+}

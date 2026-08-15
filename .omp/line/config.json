@@ -11,6 +11,11 @@
       "name": "graph-validate",
       "cmd": "python3 -m src.line_project_graph validate",
       "fast": true
+    },
+    {
+      "name": "graph-validate",
+      "cmd": "python3 -m src.line_project_graph validate",
+      "fast": true
     }
   ],
   "scout": {

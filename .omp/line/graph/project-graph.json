@@ -1,0 +1,1617 @@
+{
+  "description": "Project-local prototype of the global /line project graph.",
+  "edges": [
+    {
+      "from": "command:rebuild",
+      "id": "E-0001",
+      "to": "file:.omp/line/context/conventions.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0002",
+      "to": "file:.omp/line/context/decisions.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0003",
+      "to": "file:.omp/line/context/repo-map.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0004",
+      "to": "file:.omp/line/context/vision.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0005",
+      "to": "file:.omp/line/graph/project-graph.json",
+      "type": "generates"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0006",
+      "to": "file:.omp/line/graph/project-graph.md",
+      "type": "generates"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0007",
+      "to": "file:.omp/line/graph/project-graph.mmd",
+      "type": "generates"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0008",
+      "to": "file:.omp/line/graph/schema.json",
+      "type": "generates"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0009",
+      "to": "file:.omp/line/graph/scout-plan.json",
+      "type": "generates"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0010",
+      "to": "file:.omp/line/graph/scout-plan.md",
+      "type": "generates"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0011",
+      "to": "file:.omp/line/runs/T1/decision.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0012",
+      "to": "file:.omp/line/runs/T1/flow.json",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0013",
+      "to": "file:.omp/line/runs/T1/flow.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0014",
+      "to": "file:.omp/line/runs/T1/flow.mmd",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0015",
+      "to": "file:.omp/line/runs/T1/gates.txt",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0016",
+      "to": "file:.omp/line/runs/T1/handoff.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0017",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/company_report.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0018",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/derived_values.json",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0019",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/facts.json",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0020",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/identity.json",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0021",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/source_gate.json",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0022",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/source_map.json",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0023",
+      "to": "file:.omp/line/runs/T1/plan.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0024",
+      "to": "file:.omp/line/runs/T1/review.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0025",
+      "to": "file:.omp/line/runs/T1/task.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0026",
+      "to": "file:README.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0027",
+      "to": "file:docs/company-research-line-spec.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0028",
+      "to": "file:schemas/fact.schema.json",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0029",
+      "to": "file:schemas/source.schema.json",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0030",
+      "to": "file:src/__init__.py",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0031",
+      "to": "file:src/company_research_line.py",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0032",
+      "to": "file:src/line_project_graph.py",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0033",
+      "to": "file:templates/company-report.md",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0034",
+      "to": "flow:T1",
+      "type": "generates"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0035",
+      "to": "improvement:P1",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0036",
+      "to": "improvement:P10",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0037",
+      "to": "improvement:P11",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0038",
+      "to": "improvement:P2",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0039",
+      "to": "improvement:P3",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0040",
+      "to": "improvement:P4",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0041",
+      "to": "improvement:P5",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0042",
+      "to": "improvement:P6",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0043",
+      "to": "improvement:P7",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0044",
+      "to": "improvement:P8",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0045",
+      "to": "improvement:P9",
+      "type": "backfills"
+    },
+    {
+      "from": "command:rebuild",
+      "id": "E-0046",
+      "to": "task:T1",
+      "type": "backfills"
+    },
+    {
+      "from": "command:render",
+      "id": "E-0047",
+      "to": "file:.omp/line/graph/project-graph.json",
+      "type": "renders"
+    },
+    {
+      "from": "command:scout-plan",
+      "id": "E-0048",
+      "to": "file:.omp/line/graph/scout-plan.json",
+      "type": "generates"
+    },
+    {
+      "from": "command:scout-plan",
+      "id": "E-0049",
+      "to": "scout:docs-decisions",
+      "type": "generates"
+    },
+    {
+      "from": "command:scout-plan",
+      "id": "E-0050",
+      "to": "scout:graph-integrity",
+      "type": "generates"
+    },
+    {
+      "from": "command:scout-plan",
+      "id": "E-0051",
+      "to": "scout:implementation-coverage",
+      "type": "generates"
+    },
+    {
+      "from": "command:scout-plan",
+      "id": "E-0052",
+      "to": "scout:test-gate",
+      "type": "generates"
+    },
+    {
+      "from": "command:scout-plan",
+      "id": "E-0053",
+      "to": "scout:vision-drift",
+      "type": "generates"
+    },
+    {
+      "from": "command:validate",
+      "id": "E-0054",
+      "to": "file:.omp/line/graph/project-graph.json",
+      "type": "validates"
+    },
+    {
+      "from": "file:.omp/line/config.json",
+      "id": "E-0055",
+      "to": "gate:graph-validate",
+      "type": "contains"
+    },
+    {
+      "from": "file:.omp/line/config.json",
+      "id": "E-0056",
+      "to": "gate:unit",
+      "type": "contains"
+    },
+    {
+      "from": "file:src/company_research_line.py",
+      "id": "E-0057",
+      "to": "file:schemas/fact.schema.json",
+      "type": "uses"
+    },
+    {
+      "from": "file:src/company_research_line.py",
+      "id": "E-0058",
+      "to": "file:schemas/source.schema.json",
+      "type": "uses"
+    },
+    {
+      "from": "file:src/company_research_line.py",
+      "id": "E-0059",
+      "to": "file:templates/company-report.md",
+      "type": "uses"
+    },
+    {
+      "from": "file:src/line_project_graph.py",
+      "id": "E-0060",
+      "to": "command:diff",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/line_project_graph.py",
+      "id": "E-0061",
+      "to": "command:rebuild",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/line_project_graph.py",
+      "id": "E-0062",
+      "to": "command:render",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/line_project_graph.py",
+      "id": "E-0063",
+      "to": "command:scout-plan",
+      "type": "implements"
+    },
+    {
+      "from": "file:src/line_project_graph.py",
+      "id": "E-0064",
+      "to": "command:validate",
+      "type": "implements"
+    },
+    {
+      "from": "file:tests/test_company_research_line.py",
+      "id": "E-0065",
+      "to": "file:tests/fixtures/microsoft_2024.json",
+      "type": "uses"
+    },
+    {
+      "from": "file:tests/test_company_research_line.py",
+      "id": "E-0066",
+      "to": "task:T1",
+      "type": "tests"
+    },
+    {
+      "from": "file:tests/test_line_project_graph.py",
+      "id": "E-0067",
+      "to": "file:src/line_project_graph.py",
+      "type": "tests"
+    },
+    {
+      "from": "flow:T1",
+      "id": "E-0068",
+      "to": "file:.omp/line/runs/T1/flow.json",
+      "type": "generates"
+    },
+    {
+      "from": "flow:T1",
+      "id": "E-0069",
+      "to": "file:.omp/line/runs/T1/flow.md",
+      "type": "generates"
+    },
+    {
+      "from": "flow:T1",
+      "id": "E-0070",
+      "to": "file:.omp/line/runs/T1/flow.mmd",
+      "type": "generates"
+    },
+    {
+      "from": "gate:graph-validate",
+      "id": "E-0071",
+      "to": "file:src/line_project_graph.py",
+      "type": "validates"
+    },
+    {
+      "from": "gate:graph-validate",
+      "id": "E-0072",
+      "to": "project:warren",
+      "type": "guards"
+    },
+    {
+      "from": "gate:unit",
+      "id": "E-0073",
+      "to": "project:warren",
+      "type": "guards"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0074",
+      "to": "command:diff",
+      "type": "contains"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0075",
+      "to": "command:rebuild",
+      "type": "contains"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0076",
+      "to": "command:render",
+      "type": "contains"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0077",
+      "to": "command:scout-plan",
+      "type": "contains"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0078",
+      "to": "command:validate",
+      "type": "contains"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0079",
+      "to": "file:.omp/line/config.json",
+      "type": "contains"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0080",
+      "to": "file:.omp/line/context/conventions.md",
+      "type": "documents"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0081",
+      "to": "file:.omp/line/context/decisions.md",
+      "type": "documents"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0082",
+      "to": "file:.omp/line/context/repo-map.md",
+      "type": "documents"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0083",
+      "to": "file:.omp/line/context/vision.md",
+      "type": "documents"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0084",
+      "to": "file:README.md",
+      "type": "documents"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0085",
+      "to": "file:docs/company-research-line-spec.md",
+      "type": "documents"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0086",
+      "to": "file:src/__init__.py",
+      "type": "implements"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0087",
+      "to": "file:src/company_research_line.py",
+      "type": "implements"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0088",
+      "to": "file:src/line_project_graph.py",
+      "type": "implements"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0089",
+      "to": "file:tests/test_company_research_line.py",
+      "type": "tests"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0090",
+      "to": "file:tests/test_line_project_graph.py",
+      "type": "tests"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0091",
+      "to": "improvement:P1",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0092",
+      "to": "improvement:P10",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0093",
+      "to": "improvement:P11",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0094",
+      "to": "improvement:P2",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0095",
+      "to": "improvement:P3",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0096",
+      "to": "improvement:P4",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0097",
+      "to": "improvement:P5",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0098",
+      "to": "improvement:P6",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0099",
+      "to": "improvement:P7",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0100",
+      "to": "improvement:P8",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0101",
+      "to": "improvement:P9",
+      "type": "proposes"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0102",
+      "to": "task:T1",
+      "type": "contains"
+    },
+    {
+      "from": "scout:docs-decisions",
+      "id": "E-0103",
+      "to": "project:warren",
+      "type": "audits"
+    },
+    {
+      "from": "scout:graph-integrity",
+      "id": "E-0104",
+      "to": "project:warren",
+      "type": "audits"
+    },
+    {
+      "from": "scout:implementation-coverage",
+      "id": "E-0105",
+      "to": "project:warren",
+      "type": "audits"
+    },
+    {
+      "from": "scout:test-gate",
+      "id": "E-0106",
+      "to": "project:warren",
+      "type": "audits"
+    },
+    {
+      "from": "scout:vision-drift",
+      "id": "E-0107",
+      "to": "project:warren",
+      "type": "audits"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0108",
+      "to": "file:.omp/line/runs/T1/decision.md",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0109",
+      "to": "file:.omp/line/runs/T1/flow.json",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0110",
+      "to": "file:.omp/line/runs/T1/flow.md",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0111",
+      "to": "file:.omp/line/runs/T1/flow.mmd",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0112",
+      "to": "file:.omp/line/runs/T1/gates.txt",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0113",
+      "to": "file:.omp/line/runs/T1/handoff.md",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0114",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/company_report.md",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0115",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/derived_values.json",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0116",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/facts.json",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0117",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/identity.json",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0118",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/source_gate.json",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0119",
+      "to": "file:.omp/line/runs/T1/microsoft-smoke/source_map.json",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0120",
+      "to": "file:.omp/line/runs/T1/plan.md",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0121",
+      "to": "file:.omp/line/runs/T1/review.md",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0122",
+      "to": "file:.omp/line/runs/T1/task.md",
+      "type": "has-run-artifact"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0123",
+      "to": "file:schemas/fact.schema.json",
+      "type": "uses"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0124",
+      "to": "file:schemas/source.schema.json",
+      "type": "uses"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0125",
+      "to": "file:src/company_research_line.py",
+      "type": "implements"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0126",
+      "to": "file:templates/company-report.md",
+      "type": "uses"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0127",
+      "to": "file:tests/fixtures/microsoft_2024.json",
+      "type": "uses"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0128",
+      "to": "flow:T1",
+      "type": "has-flow-step"
+    }
+  ],
+  "generatedViews": {
+    "markdown": ".omp/line/graph/project-graph.md",
+    "mermaid": ".omp/line/graph/project-graph.mmd",
+    "schema": ".omp/line/graph/schema.json"
+  },
+  "nodes": [
+    {
+      "id": "command:diff",
+      "label": "line graph diff",
+      "metadata": {
+        "description": "Compare current graph JSON with a deterministic rebuild without writing."
+      },
+      "type": "command"
+    },
+    {
+      "id": "command:rebuild",
+      "label": "line graph rebuild",
+      "metadata": {
+        "description": "Rebuild graph JSON, generated views, schema, and run flows."
+      },
+      "type": "command"
+    },
+    {
+      "id": "command:render",
+      "label": "line graph render",
+      "metadata": {
+        "description": "Render Markdown and Mermaid views from graph JSON source of truth."
+      },
+      "type": "command"
+    },
+    {
+      "id": "command:scout-plan",
+      "label": "line graph scout-plan",
+      "metadata": {
+        "description": "Write read-only parallel scout slice prompts/contracts."
+      },
+      "type": "command"
+    },
+    {
+      "id": "command:validate",
+      "label": "line graph validate",
+      "metadata": {
+        "description": "Validate graph shape, uniqueness, and edge endpoint integrity."
+      },
+      "type": "command"
+    },
+    {
+      "id": "file:.omp/line/config.json",
+      "label": "Line config",
+      "metadata": {
+        "bytes": 360,
+        "lines": 20,
+        "path": ".omp/line/config.json",
+        "sha256": "69eaf25931877fe1f6cb5ca803a3fcde43606b97c959de10363d7222a53bdbec"
+      },
+      "path": ".omp/line/config.json",
+      "type": "config"
+    },
+    {
+      "id": "file:.omp/line/context/conventions.md",
+      "label": "Conventions",
+      "metadata": {
+        "bytes": 673,
+        "lines": 13,
+        "path": ".omp/line/context/conventions.md",
+        "sha256": "50f6d6c05099afabdbeb7e0ee50c47188ae7e228eb86162b71f9007409c24fba"
+      },
+      "path": ".omp/line/context/conventions.md",
+      "type": "context"
+    },
+    {
+      "id": "file:.omp/line/context/decisions.md",
+      "label": "Decisions",
+      "metadata": {
+        "bytes": 625,
+        "lines": 6,
+        "path": ".omp/line/context/decisions.md",
+        "sha256": "ae2c87aacb39ee595dfa8a927229eff2a184c96b1ced45005c81ae16e9912455"
+      },
+      "path": ".omp/line/context/decisions.md",
+      "type": "decision-ledger"
+    },
+    {
+      "id": "file:.omp/line/context/repo-map.md",
+      "label": "Repo Map",
+      "metadata": {
+        "bytes": 416,
+        "lines": 8,
+        "path": ".omp/line/context/repo-map.md",
+        "sha256": "de3d524beda34a1acdf9a4e65a1724b3e5c853f1acec5e8c4f8c23c307de434a"
+      },
+      "path": ".omp/line/context/repo-map.md",
+      "type": "context"
+    },
+    {
+      "id": "file:.omp/line/context/vision.md",
+      "label": "Vision",
+      "metadata": {
+        "bytes": 1620,
+        "lines": 31,
+        "path": ".omp/line/context/vision.md",
+        "sha256": "c481b9c26c94d143af9bf524745518819b5f0f3e736ceb7270c065d2f7c9d0e3"
+      },
+      "path": ".omp/line/context/vision.md",
+      "type": "context"
+    },
+    {
+      "id": "file:.omp/line/graph/project-graph.json",
+      "label": "Project graph JSON source of truth",
+      "metadata": {
+        "generated": true
+      },
+      "path": ".omp/line/graph/project-graph.json",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/graph/project-graph.md",
+      "label": "Project graph Markdown view",
+      "metadata": {
+        "generated": true
+      },
+      "path": ".omp/line/graph/project-graph.md",
+      "type": "doc"
+    },
+    {
+      "id": "file:.omp/line/graph/project-graph.mmd",
+      "label": "Project graph Mermaid view",
+      "metadata": {
+        "generated": true
+      },
+      "path": ".omp/line/graph/project-graph.mmd",
+      "type": "doc"
+    },
+    {
+      "id": "file:.omp/line/graph/schema.json",
+      "label": "Project graph schema",
+      "metadata": {
+        "generated": true
+      },
+      "path": ".omp/line/graph/schema.json",
+      "type": "schema"
+    },
+    {
+      "id": "file:.omp/line/graph/scout-plan.json",
+      "label": "Graph scout plan JSON",
+      "metadata": {
+        "generated": true
+      },
+      "path": ".omp/line/graph/scout-plan.json",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/graph/scout-plan.md",
+      "label": "Graph scout plan Markdown",
+      "metadata": {
+        "generated": true
+      },
+      "path": ".omp/line/graph/scout-plan.md",
+      "type": "doc"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/decision.md",
+      "label": "Decision",
+      "metadata": {
+        "bytes": 3842,
+        "lines": 39,
+        "path": ".omp/line/runs/T1/decision.md",
+        "sha256": "1c71b7d746b3107c15e81a483e4ba18b57766126de964c0a2f09f3495865f0d8"
+      },
+      "path": ".omp/line/runs/T1/decision.md",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/flow.json",
+      "label": "flow.json",
+      "metadata": {
+        "bytes": 3513,
+        "lines": 131,
+        "path": ".omp/line/runs/T1/flow.json",
+        "sha256": "5eb247f1dcc15c3359fd677b940dd5fdd3da6f753f78206628af6df90f7e26ad"
+      },
+      "path": ".omp/line/runs/T1/flow.json",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/flow.md",
+      "label": "T1 Flow",
+      "metadata": {
+        "bytes": 1338,
+        "lines": 30,
+        "path": ".omp/line/runs/T1/flow.md",
+        "sha256": "865a86fd8db6e16441c08ebb21bffde437db2e3dacc598a84c8c1901827c77ab"
+      },
+      "path": ".omp/line/runs/T1/flow.md",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/flow.mmd",
+      "label": "flow.mmd",
+      "metadata": {
+        "bytes": 609,
+        "lines": 18,
+        "path": ".omp/line/runs/T1/flow.mmd",
+        "sha256": "316944bb63696fae14f04b7639ac446d623e01049b2fbd2908ef97e58a4e38d0"
+      },
+      "path": ".omp/line/runs/T1/flow.mmd",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/gates.txt",
+      "label": "gate run @ c0cf23f3 \u2014 2026-08-08T22:10:26.087Z",
+      "metadata": {
+        "bytes": 1275,
+        "lines": 50,
+        "path": ".omp/line/runs/T1/gates.txt",
+        "sha256": "02e88fd6bb2adb13958a4abc3e8d909a609a607fa01deca7c5def2f0f7d29368"
+      },
+      "path": ".omp/line/runs/T1/gates.txt",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/handoff.md",
+      "label": "Handoff",
+      "metadata": {
+        "bytes": 819,
+        "lines": 8,
+        "path": ".omp/line/runs/T1/handoff.md",
+        "sha256": "fec6dd655ccfc51ac1d6e76f0e846235e06f4bc33a571ac190500f970616b329"
+      },
+      "path": ".omp/line/runs/T1/handoff.md",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/microsoft-smoke/company_report.md",
+      "label": "Company Research Report: Microsoft Corporation",
+      "metadata": {
+        "bytes": 33184,
+        "lines": 420,
+        "path": ".omp/line/runs/T1/microsoft-smoke/company_report.md",
+        "sha256": "edb20a3d1203c3c6f1a129ab8f54146df702afd0317954b29ffa8c9eed7005a1"
+      },
+      "path": ".omp/line/runs/T1/microsoft-smoke/company_report.md",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/microsoft-smoke/derived_values.json",
+      "label": "derived_values.json",
+      "metadata": {
+        "bytes": 8091,
+        "lines": 234,
+        "path": ".omp/line/runs/T1/microsoft-smoke/derived_values.json",
+        "sha256": "5d2cca28a3a54a66688103847ccea96c0f5aa91af81f4d53ac2b806c62e2ad79"
+      },
+      "path": ".omp/line/runs/T1/microsoft-smoke/derived_values.json",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/microsoft-smoke/facts.json",
+      "label": "facts.json",
+      "metadata": {
+        "bytes": 45419,
+        "lines": 1115,
+        "path": ".omp/line/runs/T1/microsoft-smoke/facts.json",
+        "sha256": "8d6ccdeec4ed2ad9a197ae684ae8f93672cbe7da60747d874b4f36829f546749"
+      },
+      "path": ".omp/line/runs/T1/microsoft-smoke/facts.json",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/microsoft-smoke/identity.json",
+      "label": "identity.json",
+      "metadata": {
+        "bytes": 346,
+        "lines": 13,
+        "path": ".omp/line/runs/T1/microsoft-smoke/identity.json",
+        "sha256": "6f7635692ccfc5a4374c8d83c898ff0cae15554e08f1fe71a38bae63aba251ba"
+      },
+      "path": ".omp/line/runs/T1/microsoft-smoke/identity.json",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/microsoft-smoke/source_gate.json",
+      "label": "source_gate.json",
+      "metadata": {
+        "bytes": 16245,
+        "lines": 742,
+        "path": ".omp/line/runs/T1/microsoft-smoke/source_gate.json",
+        "sha256": "72e31664d41871d29af0f5cfc647e2bcf0176b29f1dbd6a9f6a8f18ceedd2ad3"
+      },
+      "path": ".omp/line/runs/T1/microsoft-smoke/source_gate.json",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/microsoft-smoke/source_map.json",
+      "label": "source_map.json",
+      "metadata": {
+        "bytes": 4096,
+        "lines": 130,
+        "path": ".omp/line/runs/T1/microsoft-smoke/source_map.json",
+        "sha256": "9ad797b21222a64176d461c89e95273ff714d3e5c966712369b18dde98606e61"
+      },
+      "path": ".omp/line/runs/T1/microsoft-smoke/source_map.json",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/plan.md",
+      "label": "Plan",
+      "metadata": {
+        "bytes": 643,
+        "lines": 8,
+        "path": ".omp/line/runs/T1/plan.md",
+        "sha256": "56a6153d307e155b93fe432d6e5f18c01a03e30299e07feed8085e3fd3771127"
+      },
+      "path": ".omp/line/runs/T1/plan.md",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/review.md",
+      "label": "review.md",
+      "metadata": {
+        "bytes": 6879,
+        "lines": 28,
+        "path": ".omp/line/runs/T1/review.md",
+        "sha256": "e7a102c3f1342a3488c65c52e04c6d3d18396009aa5f13e34f03dcc3ad055e6a"
+      },
+      "path": ".omp/line/runs/T1/review.md",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:.omp/line/runs/T1/task.md",
+      "label": "T1 \u2014 Build first source-grounded company dossier workflow",
+      "metadata": {
+        "bytes": 2024,
+        "lines": 47,
+        "path": ".omp/line/runs/T1/task.md",
+        "sha256": "31ca794c9aa34e6a0d2412a03510b1ec409d96e7416bec77fbf04a1bb740a3e3"
+      },
+      "path": ".omp/line/runs/T1/task.md",
+      "type": "run-artifact"
+    },
+    {
+      "id": "file:README.md",
+      "label": "Warren Company Research Line",
+      "metadata": {
+        "bytes": 3569,
+        "lines": 72,
+        "path": "README.md",
+        "sha256": "85ce7f0480f36a34152da4634f83fc705df622c167e6f3da96c2b38a3405b7cb"
+      },
+      "path": "README.md",
+      "type": "doc"
+    },
+    {
+      "id": "file:docs/company-research-line-spec.md",
+      "label": "Company Research Line Spec",
+      "metadata": {
+        "bytes": 4810,
+        "lines": 195,
+        "path": "docs/company-research-line-spec.md",
+        "sha256": "5dfc86d4e7511923602787db269fb107cc703f3d31cf1f998913e27ecc1abdd6"
+      },
+      "path": "docs/company-research-line-spec.md",
+      "type": "doc"
+    },
+    {
+      "id": "file:schemas/fact.schema.json",
+      "label": "fact.schema.json",
+      "metadata": {
+        "bytes": 1631,
+        "lines": 79,
+        "path": "schemas/fact.schema.json",
+        "sha256": "a1612ebdfbe2f3c6c2383734281c4fc663039f6144bdb7d64f6aaf5713eaefb6"
+      },
+      "path": "schemas/fact.schema.json",
+      "type": "schema"
+    },
+    {
+      "id": "file:schemas/source.schema.json",
+      "label": "source.schema.json",
+      "metadata": {
+        "bytes": 1931,
+        "lines": 91,
+        "path": "schemas/source.schema.json",
+        "sha256": "c79a6264fe5a7df1b04a214722264787d84b8b0b839c1b9693a046373031221d"
+      },
+      "path": "schemas/source.schema.json",
+      "type": "schema"
+    },
+    {
+      "id": "file:src/__init__.py",
+      "label": "__init__.py",
+      "metadata": {
+        "bytes": 44,
+        "lines": 1,
+        "path": "src/__init__.py",
+        "sha256": "f886493ceb67a841545000da7c3c83eea538af7e2d8cd481fcf8e7eb25a01e83"
+      },
+      "path": "src/__init__.py",
+      "type": "source-file"
+    },
+    {
+      "id": "file:src/company_research_line.py",
+      "label": "company_research_line.py",
+      "metadata": {
+        "bytes": 28472,
+        "lines": 580,
+        "path": "src/company_research_line.py",
+        "sha256": "8daeb07b41c9aa9246ca8aff4a3f86f2fc02e9054ee457c0b58fb3ab74be1643"
+      },
+      "path": "src/company_research_line.py",
+      "type": "source-file"
+    },
+    {
+      "id": "file:src/line_project_graph.py",
+      "label": "line_project_graph.py",
+      "metadata": {
+        "bytes": 33868,
+        "lines": 792,
+        "path": "src/line_project_graph.py",
+        "sha256": "b18e17c2ebf8be8be1441cdc68d38fcacde900be1a06ae456f504b07318ae10d"
+      },
+      "path": "src/line_project_graph.py",
+      "type": "source-file"
+    },
+    {
+      "id": "file:templates/company-report.md",
+      "label": "company-report.md",
+      "metadata": {
+        "bytes": 2679,
+        "lines": 148,
+        "path": "templates/company-report.md",
+        "sha256": "798d575fbf2ea7cdc08b147f7fc3d1943c0b59a2b1a4f914237475ae82536a7f"
+      },
+      "path": "templates/company-report.md",
+      "type": "template"
+    },
+    {
+      "id": "file:tests/fixtures/microsoft_2024.json",
+      "label": "microsoft_2024.json",
+      "metadata": {
+        "bytes": 47796,
+        "lines": 1261,
+        "path": "tests/fixtures/microsoft_2024.json",
+        "sha256": "ab759f96689e8745ce02d01fb9acaf471849eaa1f318fd2e5ccdec0ac24b927f"
+      },
+      "path": "tests/fixtures/microsoft_2024.json",
+      "type": "fixture"
+    },
+    {
+      "id": "file:tests/test_company_research_line.py",
+      "label": "test_company_research_line.py",
+      "metadata": {
+        "bytes": 12220,
+        "lines": 239,
+        "path": "tests/test_company_research_line.py",
+        "sha256": "b86f4cdbb00afda7ef01bc01490f4c4917f121d78179bae5c1be7580e19d3787"
+      },
+      "path": "tests/test_company_research_line.py",
+      "type": "test"
+    },
+    {
+      "id": "file:tests/test_line_project_graph.py",
+      "label": "test_line_project_graph.py",
+      "metadata": {
+        "bytes": 7922,
+        "lines": 168,
+        "path": "tests/test_line_project_graph.py",
+        "sha256": "33c6e839f393c23abaf0054f8bd9e0161f820bc76d9472d78cc322a09fc0a964"
+      },
+      "path": "tests/test_line_project_graph.py",
+      "type": "test"
+    },
+    {
+      "id": "flow:T1",
+      "label": "T1 merged run flow",
+      "metadata": {
+        "json": ".omp/line/runs/T1/flow.json",
+        "markdown": ".omp/line/runs/T1/flow.md",
+        "mermaid": ".omp/line/runs/T1/flow.mmd"
+      },
+      "runId": "T1",
+      "type": "flow"
+    },
+    {
+      "id": "gate:graph-validate",
+      "label": "graph-validate",
+      "metadata": {
+        "cmd": "python3 -m src.line_project_graph validate",
+        "fast": true
+      },
+      "type": "gate"
+    },
+    {
+      "id": "gate:unit",
+      "label": "unit",
+      "metadata": {
+        "cmd": "python3 -m unittest tests.test_company_research_line",
+        "fast": true
+      },
+      "type": "gate"
+    },
+    {
+      "id": "improvement:P1",
+      "label": "P1 \u2014 Enforce provenance and formulas in fact records",
+      "metadata": {
+        "bytes": 1500,
+        "category": "vision",
+        "effort": "M",
+        "lines": 24,
+        "path": ".omp/line/improvements/P1.md",
+        "rank": "1",
+        "sha256": "466b4a2d618568256e00c9fc030200fc14cc49c9b0ddff96787ce348f7c519ee",
+        "status": "open",
+        "title": "P1 \u2014 Enforce provenance and formulas in fact records"
+      },
+      "path": ".omp/line/improvements/P1.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P10",
+      "label": "P10 \u2014 Gate claims against source-company mismatches",
+      "metadata": {
+        "bytes": 1084,
+        "category": "vision",
+        "effort": "M",
+        "lines": 18,
+        "path": ".omp/line/improvements/P10.md",
+        "rank": "4",
+        "sha256": "5a12737c2e93b5d37e0965c7336d00e0443b98995a8d19da36f8877b25252cfe",
+        "status": "open",
+        "title": "P10 \u2014 Gate claims against source-company mismatches"
+      },
+      "path": ".omp/line/improvements/P10.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P11",
+      "label": "P11 \u2014 Add sourced valuation and margin-of-safety modeling",
+      "metadata": {
+        "bytes": 1085,
+        "category": "vision",
+        "effort": "L",
+        "lines": 18,
+        "path": ".omp/line/improvements/P11.md",
+        "rank": "2",
+        "sha256": "9edf7640437134c3cd3960ca0d0addf4ee764f05bb1e0c2e2558ce0b6ccfa9e9",
+        "status": "open",
+        "title": "P11 \u2014 Add sourced valuation and margin-of-safety modeling"
+      },
+      "path": ".omp/line/improvements/P11.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P2",
+      "label": "P2 \u2014 Add a claim-review checklist artifact",
+      "metadata": {
+        "bytes": 1455,
+        "category": "vision",
+        "effort": "M",
+        "lines": 26,
+        "path": ".omp/line/improvements/P2.md",
+        "rank": "4",
+        "sha256": "1addd95a401c0b1e585021be1f656f3da68f26667d56be3f20734e927fca916a",
+        "status": "open",
+        "title": "P2 \u2014 Add a claim-review checklist artifact"
+      },
+      "path": ".omp/line/improvements/P2.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P3",
+      "label": "P3 \u2014 Define a publishable dossier manifest",
+      "metadata": {
+        "bytes": 1507,
+        "category": "vision",
+        "effort": "S",
+        "lines": 27,
+        "path": ".omp/line/improvements/P3.md",
+        "rank": "5",
+        "sha256": "d6dc0ce23a3255cff596ce4ab7193d8e7bc612077ccac88b50ee20be293a70ef",
+        "status": "open",
+        "title": "P3 \u2014 Define a publishable dossier manifest"
+      },
+      "path": ".omp/line/improvements/P3.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P4",
+      "label": "P4 \u2014 Codify source-quality rules beyond tier labels",
+      "metadata": {
+        "bytes": 1452,
+        "category": "vision",
+        "effort": "S",
+        "lines": 25,
+        "path": ".omp/line/improvements/P4.md",
+        "rank": "3",
+        "sha256": "04d4687275ca073fe4f5741eadf15eff82c9b180ff827e90cab46c6f7127a045",
+        "status": "open",
+        "title": "P4 \u2014 Codify source-quality rules beyond tier labels"
+      },
+      "path": ".omp/line/improvements/P4.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P5",
+      "label": "P5 \u2014 Align the report template with the synthesis spec",
+      "metadata": {
+        "bytes": 1574,
+        "category": "vision",
+        "effort": "S",
+        "lines": 26,
+        "path": ".omp/line/improvements/P5.md",
+        "rank": "6",
+        "sha256": "c271ffe3c6986c11d552f7ad5706963610b668dac4b8fc4f31c84ece2a6865ac",
+        "status": "open",
+        "title": "P5 \u2014 Align the report template with the synthesis spec"
+      },
+      "path": ".omp/line/improvements/P5.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P6",
+      "label": "P6 \u2014 Capture company identity resolution as data",
+      "metadata": {
+        "bytes": 1470,
+        "category": "vision",
+        "effort": "M",
+        "lines": 25,
+        "path": ".omp/line/improvements/P6.md",
+        "rank": "2",
+        "sha256": "a0c561542dca9d3e686183fdbac29b24295d039bb74381970e0b3620aae7b4ad",
+        "status": "open",
+        "title": "P6 \u2014 Capture company identity resolution as data"
+      },
+      "path": ".omp/line/improvements/P6.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P7",
+      "label": "P7 \u2014 Collect official SEC and IR sources from live inputs",
+      "metadata": {
+        "bytes": 1280,
+        "category": "vision",
+        "effort": "L",
+        "lines": 21,
+        "path": ".omp/line/improvements/P7.md",
+        "rank": "1",
+        "sha256": "124cf7cfe2765f0f666bfe13034fe34b257359bba819198fe6e74e47f5c36c58",
+        "status": "open",
+        "title": "P7 \u2014 Collect official SEC and IR sources from live inputs"
+      },
+      "path": ".omp/line/improvements/P7.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P8",
+      "label": "P8 \u2014 Gate numeric metadata across all material metrics",
+      "metadata": {
+        "bytes": 1285,
+        "category": "vision",
+        "effort": "M",
+        "lines": 18,
+        "path": ".omp/line/improvements/P8.md",
+        "rank": "5",
+        "sha256": "9f318189565b9f2b3d72e275089c35b3ae664c87435591843f82735da2dd6419",
+        "status": "open",
+        "title": "P8 \u2014 Gate numeric metadata across all material metrics"
+      },
+      "path": ".omp/line/improvements/P8.md",
+      "type": "improvement"
+    },
+    {
+      "id": "improvement:P9",
+      "label": "P9 \u2014 Render reports from dossier records instead of Microsoft literals",
+      "metadata": {
+        "bytes": 1121,
+        "category": "vision",
+        "effort": "M",
+        "lines": 17,
+        "path": ".omp/line/improvements/P9.md",
+        "rank": "3",
+        "sha256": "ae4505cb7d9e1acd23e2416aedeffdf9a49757c2cad58f4b30ea063290f156cd",
+        "status": "open",
+        "title": "P9 \u2014 Render reports from dossier records instead of Microsoft literals"
+      },
+      "path": ".omp/line/improvements/P9.md",
+      "type": "improvement"
+    },
+    {
+      "id": "project:warren",
+      "label": "Warren Company Research Line",
+      "metadata": {
+        "root": "."
+      },
+      "type": "project"
+    },
+    {
+      "id": "scout:docs-decisions",
+      "label": "Audit docs and decisions",
+      "metadata": {
+        "contract": "Read-only. Compare project graph claims with README, docs, context, decisions, and task handoffs. Do not edit files or consume a builder slot.",
+        "paths": [
+          "README.md",
+          "docs/",
+          ".omp/line/context/",
+          ".omp/line/runs/*/{decision.md,handoff.md,task.md}"
+        ]
+      },
+      "type": "scout-slice"
+    },
+    {
+      "id": "scout:graph-integrity",
+      "label": "Audit graph integrity",
+      "metadata": {
+        "contract": "Read-only. Verify graph/source-of-truth consistency, node IDs, edge endpoints, generated views, and schema coverage. Do not edit files or consume a builder slot.",
+        "paths": [
+          ".omp/line/graph/project-graph.json",
+          ".omp/line/graph/schema.json",
+          ".omp/line/runs/*/flow.json"
+        ]
+      },
+      "type": "scout-slice"
+    },
+    {
+      "id": "scout:implementation-coverage",
+      "label": "Audit implementation coverage",
+      "metadata": {
+        "contract": "Read-only. Compare graph nodes and edges against source modules, tests, templates, schemas, and committed run artifacts. Do not edit files or consume a builder slot.",
+        "paths": [
+          "src/",
+          "tests/",
+          "templates/",
+          "schemas/",
+          ".omp/line/runs/"
+        ]
+      },
+      "type": "scout-slice"
+    },
+    {
+      "id": "scout:test-gate",
+      "label": "Audit test and gate coverage",
+      "metadata": {
+        "contract": "Read-only. Inspect focused tests and configured gates for graph behavior coverage. Do not edit files, run broad suites, or consume a builder slot.",
+        "paths": [
+          "tests/test_line_project_graph.py",
+          "tests/test_company_research_line.py",
+          ".omp/line/config.json",
+          ".omp/line/runs/*/gates.txt"
+        ]
+      },
+      "type": "scout-slice"
+    },
+    {
+      "id": "scout:vision-drift",
+      "label": "Audit vision drift",
+      "metadata": {
+        "contract": "Read-only. Compare graph and scout plan against the Warren vision and open improvements. Do not edit files or consume a builder slot.",
+        "paths": [
+          ".omp/line/context/vision.md",
+          ".omp/line/improvements/",
+          ".omp/line/graph/project-graph.json"
+        ]
+      },
+      "type": "scout-slice"
+    },
+    {
+      "id": "task:T1",
+      "label": "T1 \u2014 Build first source-grounded company dossier workflow",
+      "metadata": {
+        "runDir": ".omp/line/runs/T1"
+      },
+      "runId": "T1",
+      "status": "merged",
+      "type": "task"
+    }
+  ],
+  "project": "warren",
+  "scoutPlan": {
+    "parallel": true,
+    "slices": [
+      {
+        "contract": "Read-only. Verify graph/source-of-truth consistency, node IDs, edge endpoints, generated views, and schema coverage. Do not edit files or consume a builder slot.",
+        "id": "graph-integrity",
+        "paths": [
+          ".omp/line/graph/project-graph.json",
+          ".omp/line/graph/schema.json",
+          ".omp/line/runs/*/flow.json"
+        ],
+        "prompt": "Audit the line project graph for dangling edges, duplicate IDs, missing generated views, schema drift, and inconsistent per-run flow links. Return evidence-backed findings only.",
+        "title": "Audit graph integrity"
+      },
+      {
+        "contract": "Read-only. Compare graph nodes and edges against source modules, tests, templates, schemas, and committed run artifacts. Do not edit files or consume a builder slot.",
+        "id": "implementation-coverage",
+        "paths": [
+          "src/",
+          "tests/",
+          "templates/",
+          "schemas/",
+          ".omp/line/runs/"
+        ],
+        "prompt": "Check whether the graph backfill accounts for the current implementation, tests, templates, schemas, fixtures, and historical run artifacts. Report missing coverage with exact paths.",
+        "title": "Audit implementation coverage"
+      },
+      {
+        "contract": "Read-only. Compare project graph claims with README, docs, context, decisions, and task handoffs. Do not edit files or consume a builder slot.",
+        "id": "docs-decisions",
+        "paths": [
+          "README.md",
+          "docs/",
+          ".omp/line/context/",
+          ".omp/line/runs/*/{decision.md,handoff.md,task.md}"
+        ],
+        "prompt": "Inspect whether documented commands, decisions, handoffs, and graph descriptions agree. Flag stale or contradictory documentation with source lines.",
+        "title": "Audit docs and decisions"
+      },
+      {
+        "contract": "Read-only. Inspect focused tests and configured gates for graph behavior coverage. Do not edit files, run broad suites, or consume a builder slot.",
+        "id": "test-gate",
+        "paths": [
+          "tests/test_line_project_graph.py",
+          "tests/test_company_research_line.py",
+          ".omp/line/config.json",
+          ".omp/line/runs/*/gates.txt"
+        ],
+        "prompt": "Evaluate whether tests and gates prove graph rebuild, validation, rendering, backfill, flow generation, dangling-edge rejection, and scout-plan generation. Return concrete gaps only.",
+        "title": "Audit test and gate coverage"
+      },
+      {
+        "contract": "Read-only. Compare graph and scout plan against the Warren vision and open improvements. Do not edit files or consume a builder slot.",
+        "id": "vision-drift",
+        "paths": [
+          ".omp/line/context/vision.md",
+          ".omp/line/improvements/",
+          ".omp/line/graph/project-graph.json"
+        ],
+        "prompt": "Check whether the graph/scout prototype supports the stated company-research vision without distracting from provenance, official-source priority, and readable evidence layers.",
+        "title": "Audit vision drift"
+      }
+    ],
+    "slotPolicy": "read-only scout slices do not consume builder slots"
+  },
+  "sourceOfTruth": ".omp/line/graph/project-graph.json",
+  "version": 1
+}

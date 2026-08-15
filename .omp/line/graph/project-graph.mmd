@@ -1,0 +1,192 @@
+flowchart LR
+  N9fd892df28["command: line graph diff"]
+  N303d5772a2["command: line graph rebuild"]
+  Nfbbcf7a194["command: line graph render"]
+  Nc339fd88af["command: line graph scout-plan"]
+  N9ae679527b["command: line graph validate"]
+  N214b3e9bae["config: Line config"]
+  N908e98e8ad["context: Conventions"]
+  Nf63f51e9b0["decision-ledger: Decisions"]
+  N31ed05150f["context: Repo Map"]
+  N77a244f61d["context: Vision"]
+  N045a117e9f["run-artifact: Project graph JSON source of truth"]
+  Nc8ea7d326a["doc: Project graph Markdown view"]
+  N3906892699["doc: Project graph Mermaid view"]
+  Nf3ad767a06["schema: Project graph schema"]
+  N9ce6866794["run-artifact: Graph scout plan JSON"]
+  N1a2155c0de["doc: Graph scout plan Markdown"]
+  N9259bdf297["run-artifact: Decision"]
+  Na1cf86b93c["run-artifact: flow.json"]
+  Nfe24ae4ad0["run-artifact: T1 Flow"]
+  Nb0ba4865a0["run-artifact: flow.mmd"]
+  N155bc562f7["run-artifact: gate run @ c0cf23f3 — 2026-08-08T22:10:26.087Z"]
+  Nf19f177cf7["run-artifact: Handoff"]
+  N10e0046ff5["run-artifact: Company Research Report: Microsoft Corporation"]
+  Nb0e8dfcfd2["run-artifact: derived_values.json"]
+  N9e173c6f92["run-artifact: facts.json"]
+  N31fd5c39b7["run-artifact: identity.json"]
+  N033eabd004["run-artifact: source_gate.json"]
+  Nc53e8972df["run-artifact: source_map.json"]
+  Naeb7ee18c7["run-artifact: Plan"]
+  Nd44ccda816["run-artifact: review.md"]
+  Na833a3973a["run-artifact: T1 — Build first source-grounded company dossier workflow"]
+  Naa4aca445b["doc: Warren Company Research Line"]
+  Nefff98d633["doc: Company Research Line Spec"]
+  N55af6d565c["schema: fact.schema.json"]
+  N68c8189564["schema: source.schema.json"]
+  N7d93ad2f46["source-file: __init__.py"]
+  N8aa0183754["source-file: company_research_line.py"]
+  N348ce1bb6b["source-file: line_project_graph.py"]
+  Ne9221c23c1["template: company-report.md"]
+  N0b6592f62e["fixture: microsoft_2024.json"]
+  N585233f430["test: test_company_research_line.py"]
+  N44c669e3d8["test: test_line_project_graph.py"]
+  N21fe645ec7["flow: T1 merged run flow"]
+  Nacee532dd1["gate: graph-validate"]
+  Na2747da591["gate: unit"]
+  Nd77cd491b7["improvement: P1 — Enforce provenance and formulas in fact records"]
+  Na340c9dae9["improvement: P10 — Gate claims against source-company mismatches"]
+  N0eae45b211["improvement: P11 — Add sourced valuation and margin-of-safety modeling"]
+  N606fe9e7cd["improvement: P2 — Add a claim-review checklist artifact"]
+  N7857e96f15["improvement: P3 — Define a publishable dossier manifest"]
+  N54fee1bdd3["improvement: P4 — Codify source-quality rules beyond tier labels"]
+  N4c9794bbaa["improvement: P5 — Align the report template with the synthesis spec"]
+  Nec831d0268["improvement: P6 — Capture company identity resolution as data"]
+  N8f03330a46["improvement: P7 — Collect official SEC and IR sources from live inputs"]
+  N968eab865d["improvement: P8 — Gate numeric metadata across all material metrics"]
+  N66e14b194c["improvement: P9 — Render reports from dossier records instead of Microsoft literals"]
+  Nec1d940f32["project: Warren Company Research Line"]
+  N40e55c293c["scout-slice: Audit docs and decisions"]
+  N9dba146c75["scout-slice: Audit graph integrity"]
+  Na150c32e59["scout-slice: Audit implementation coverage"]
+  N7e8b480e69["scout-slice: Audit test and gate coverage"]
+  Ncf2c6c98bd["scout-slice: Audit vision drift"]
+  Nba1e053065["task: T1 — Build first source-grounded company dossier workflow"]
+  N303d5772a2 -- "backfills" --> N908e98e8ad
+  N303d5772a2 -- "backfills" --> Nf63f51e9b0
+  N303d5772a2 -- "backfills" --> N31ed05150f
+  N303d5772a2 -- "backfills" --> N77a244f61d
+  N303d5772a2 -- "generates" --> N045a117e9f
+  N303d5772a2 -- "generates" --> Nc8ea7d326a
+  N303d5772a2 -- "generates" --> N3906892699
+  N303d5772a2 -- "generates" --> Nf3ad767a06
+  N303d5772a2 -- "generates" --> N9ce6866794
+  N303d5772a2 -- "generates" --> N1a2155c0de
+  N303d5772a2 -- "backfills" --> N9259bdf297
+  N303d5772a2 -- "backfills" --> Na1cf86b93c
+  N303d5772a2 -- "backfills" --> Nfe24ae4ad0
+  N303d5772a2 -- "backfills" --> Nb0ba4865a0
+  N303d5772a2 -- "backfills" --> N155bc562f7
+  N303d5772a2 -- "backfills" --> Nf19f177cf7
+  N303d5772a2 -- "backfills" --> N10e0046ff5
+  N303d5772a2 -- "backfills" --> Nb0e8dfcfd2
+  N303d5772a2 -- "backfills" --> N9e173c6f92
+  N303d5772a2 -- "backfills" --> N31fd5c39b7
+  N303d5772a2 -- "backfills" --> N033eabd004
+  N303d5772a2 -- "backfills" --> Nc53e8972df
+  N303d5772a2 -- "backfills" --> Naeb7ee18c7
+  N303d5772a2 -- "backfills" --> Nd44ccda816
+  N303d5772a2 -- "backfills" --> Na833a3973a
+  N303d5772a2 -- "backfills" --> Naa4aca445b
+  N303d5772a2 -- "backfills" --> Nefff98d633
+  N303d5772a2 -- "backfills" --> N55af6d565c
+  N303d5772a2 -- "backfills" --> N68c8189564
+  N303d5772a2 -- "backfills" --> N7d93ad2f46
+  N303d5772a2 -- "backfills" --> N8aa0183754
+  N303d5772a2 -- "backfills" --> N348ce1bb6b
+  N303d5772a2 -- "backfills" --> Ne9221c23c1
+  N303d5772a2 -- "generates" --> N21fe645ec7
+  N303d5772a2 -- "backfills" --> Nd77cd491b7
+  N303d5772a2 -- "backfills" --> Na340c9dae9
+  N303d5772a2 -- "backfills" --> N0eae45b211
+  N303d5772a2 -- "backfills" --> N606fe9e7cd
+  N303d5772a2 -- "backfills" --> N7857e96f15
+  N303d5772a2 -- "backfills" --> N54fee1bdd3
+  N303d5772a2 -- "backfills" --> N4c9794bbaa
+  N303d5772a2 -- "backfills" --> Nec831d0268
+  N303d5772a2 -- "backfills" --> N8f03330a46
+  N303d5772a2 -- "backfills" --> N968eab865d
+  N303d5772a2 -- "backfills" --> N66e14b194c
+  N303d5772a2 -- "backfills" --> Nba1e053065
+  Nfbbcf7a194 -- "renders" --> N045a117e9f
+  Nc339fd88af -- "generates" --> N9ce6866794
+  Nc339fd88af -- "generates" --> N40e55c293c
+  Nc339fd88af -- "generates" --> N9dba146c75
+  Nc339fd88af -- "generates" --> Na150c32e59
+  Nc339fd88af -- "generates" --> N7e8b480e69
+  Nc339fd88af -- "generates" --> Ncf2c6c98bd
+  N9ae679527b -- "validates" --> N045a117e9f
+  N214b3e9bae -- "contains" --> Nacee532dd1
+  N214b3e9bae -- "contains" --> Na2747da591
+  N8aa0183754 -- "uses" --> N55af6d565c
+  N8aa0183754 -- "uses" --> N68c8189564
+  N8aa0183754 -- "uses" --> Ne9221c23c1
+  N348ce1bb6b -- "implements" --> N9fd892df28
+  N348ce1bb6b -- "implements" --> N303d5772a2
+  N348ce1bb6b -- "implements" --> Nfbbcf7a194
+  N348ce1bb6b -- "implements" --> Nc339fd88af
+  N348ce1bb6b -- "implements" --> N9ae679527b
+  N585233f430 -- "uses" --> N0b6592f62e
+  N585233f430 -- "tests" --> Nba1e053065
+  N44c669e3d8 -- "tests" --> N348ce1bb6b
+  N21fe645ec7 -- "generates" --> Na1cf86b93c
+  N21fe645ec7 -- "generates" --> Nfe24ae4ad0
+  N21fe645ec7 -- "generates" --> Nb0ba4865a0
+  Nacee532dd1 -- "validates" --> N348ce1bb6b
+  Nacee532dd1 -- "guards" --> Nec1d940f32
+  Na2747da591 -- "guards" --> Nec1d940f32
+  Nec1d940f32 -- "contains" --> N9fd892df28
+  Nec1d940f32 -- "contains" --> N303d5772a2
+  Nec1d940f32 -- "contains" --> Nfbbcf7a194
+  Nec1d940f32 -- "contains" --> Nc339fd88af
+  Nec1d940f32 -- "contains" --> N9ae679527b
+  Nec1d940f32 -- "contains" --> N214b3e9bae
+  Nec1d940f32 -- "documents" --> N908e98e8ad
+  Nec1d940f32 -- "documents" --> Nf63f51e9b0
+  Nec1d940f32 -- "documents" --> N31ed05150f
+  Nec1d940f32 -- "documents" --> N77a244f61d
+  Nec1d940f32 -- "documents" --> Naa4aca445b
+  Nec1d940f32 -- "documents" --> Nefff98d633
+  Nec1d940f32 -- "implements" --> N7d93ad2f46
+  Nec1d940f32 -- "implements" --> N8aa0183754
+  Nec1d940f32 -- "implements" --> N348ce1bb6b
+  Nec1d940f32 -- "tests" --> N585233f430
+  Nec1d940f32 -- "tests" --> N44c669e3d8
+  Nec1d940f32 -- "proposes" --> Nd77cd491b7
+  Nec1d940f32 -- "proposes" --> Na340c9dae9
+  Nec1d940f32 -- "proposes" --> N0eae45b211
+  Nec1d940f32 -- "proposes" --> N606fe9e7cd
+  Nec1d940f32 -- "proposes" --> N7857e96f15
+  Nec1d940f32 -- "proposes" --> N54fee1bdd3
+  Nec1d940f32 -- "proposes" --> N4c9794bbaa
+  Nec1d940f32 -- "proposes" --> Nec831d0268
+  Nec1d940f32 -- "proposes" --> N8f03330a46
+  Nec1d940f32 -- "proposes" --> N968eab865d
+  Nec1d940f32 -- "proposes" --> N66e14b194c
+  Nec1d940f32 -- "contains" --> Nba1e053065
+  N40e55c293c -- "audits" --> Nec1d940f32
+  N9dba146c75 -- "audits" --> Nec1d940f32
+  Na150c32e59 -- "audits" --> Nec1d940f32
+  N7e8b480e69 -- "audits" --> Nec1d940f32
+  Ncf2c6c98bd -- "audits" --> Nec1d940f32
+  Nba1e053065 -- "has run artifact" --> N9259bdf297
+  Nba1e053065 -- "has run artifact" --> Na1cf86b93c
+  Nba1e053065 -- "has run artifact" --> Nfe24ae4ad0
+  Nba1e053065 -- "has run artifact" --> Nb0ba4865a0
+  Nba1e053065 -- "has run artifact" --> N155bc562f7
+  Nba1e053065 -- "has run artifact" --> Nf19f177cf7
+  Nba1e053065 -- "has run artifact" --> N10e0046ff5
+  Nba1e053065 -- "has run artifact" --> Nb0e8dfcfd2
+  Nba1e053065 -- "has run artifact" --> N9e173c6f92
+  Nba1e053065 -- "has run artifact" --> N31fd5c39b7
+  Nba1e053065 -- "has run artifact" --> N033eabd004
+  Nba1e053065 -- "has run artifact" --> Nc53e8972df
+  Nba1e053065 -- "has run artifact" --> Naeb7ee18c7
+  Nba1e053065 -- "has run artifact" --> Nd44ccda816
+  Nba1e053065 -- "has run artifact" --> Na833a3973a
+  Nba1e053065 -- "uses" --> N55af6d565c
+  Nba1e053065 -- "uses" --> N68c8189564
+  Nba1e053065 -- "implements" --> N8aa0183754
+  Nba1e053065 -- "uses" --> Ne9221c23c1
+  Nba1e053065 -- "uses" --> N0b6592f62e
+  Nba1e053065 -- "has flow step" --> N21fe645ec7

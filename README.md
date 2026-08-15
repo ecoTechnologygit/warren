@@ -45,6 +45,24 @@ Focused verification:
 python3 -m unittest tests.test_company_research_line
 ```
 
+## Line project graph
+
+The project-local `/line` graph prototype keeps JSON as the machine-readable source of truth and renders Markdown/Mermaid views for inspection:
+
+```bash
+python3 -m src.line_project_graph rebuild
+python3 -m src.line_project_graph validate
+python3 -m src.line_project_graph render
+python3 -m src.line_project_graph diff
+python3 -m src.line_project_graph scout-plan
+```
+
+- `rebuild` backfills T1 history plus current context, improvements, source, test, template, and schema files into `.omp/line/graph/project-graph.json`, then writes `.md` and `.mmd` views.
+- `validate` rejects duplicate nodes, invalid shapes, and dangling graph edges.
+- `render` regenerates human-readable graph/flow views from JSON source artifacts.
+- `diff` shows whether the committed graph JSON is stale relative to a deterministic rebuild.
+- `scout-plan` writes read-only parallel audit prompts for graph integrity, implementation coverage, docs/decisions, tests/gates, and vision drift without creating builder work.
+
 ## Initial artifacts
 
 - `docs/company-research-line-spec.md` — operating model for the research line.

@@ -1,0 +1,153 @@
+{
+  "$id": "https://warren.local/schemas/line-project-graph.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "description": {
+      "type": "string"
+    },
+    "edges": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "audits",
+              "backfills",
+              "contains",
+              "documents",
+              "follows",
+              "generates",
+              "guards",
+              "has-flow-step",
+              "has-run-artifact",
+              "implements",
+              "proposes",
+              "renders",
+              "tests",
+              "uses",
+              "validates"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "from",
+          "to",
+          "type"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "generatedViews": {
+      "additionalProperties": false,
+      "properties": {
+        "markdown": {
+          "type": "string"
+        },
+        "mermaid": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "markdown",
+        "mermaid",
+        "schema"
+      ],
+      "type": "object"
+    },
+    "nodes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "path": {
+            "type": "string"
+          },
+          "runId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "command",
+              "config",
+              "context",
+              "decision-ledger",
+              "doc",
+              "fixture",
+              "flow",
+              "gate",
+              "improvement",
+              "project",
+              "run-artifact",
+              "schema",
+              "scout-slice",
+              "source-file",
+              "task",
+              "template",
+              "test"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "label"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "project": {
+      "type": "string"
+    },
+    "scoutPlan": {
+      "type": "object"
+    },
+    "sourceOfTruth": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "project",
+    "sourceOfTruth",
+    "nodes",
+    "edges"
+  ],
+  "title": "LineProjectGraph",
+  "type": "object"
+}
