@@ -24,3 +24,7 @@ Implemented the `/line` project graph prototype as a project-local, deterministi
 - Hand-written Markdown/Mermaid graph files were rejected because the acceptance criteria require deterministic generated views from JSON source of truth.
 - Dispatching scout agents was rejected because the card only asks to define prompts/contracts and deterministic planning output, not to consume builder capacity.
 - Adding a direct unit-only malformed JSON test was rejected as insufficient for the review item because the requested coverage is specifically `validate --graph` / `validate_file` through the CLI path.
+
+## Landing rebase resolution
+
+The `.omp/line/config.json` conflict was resolved conservatively rather than regenerating product behavior: keep main's configured `maxWorkers: 3`, scout `enabled: true` / `model: smol`, the combined unit gate command, and the separate graph validation gate. The duplicate graph-gate shape produced by the conflict was rejected because the accepted behavior is one unit gate plus one graph gate, with no feature expansion during landing rework.
