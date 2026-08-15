@@ -109,6 +109,63 @@ class LineProjectGraphTest(unittest.TestCase):
 
         self.assertTrue(any("dangling to endpoint: missing:node" in error for error in errors), errors)
 
+    def test_validation_enforces_required_top_level_shape_and_properties(self):
+        root = self.temp_repo()
+        graph = graph_module.rebuild(root)
+        del graph["project"]
+        del graph["sourceOfTruth"]
+        graph["unexpected"] = True
+        graph["generatedViews"]["html"] = ".omp/line/graph/project-graph.html"
+        graph["generatedViews"]["markdown"] = ["not", "a", "string"]
+
+        errors = graph_module.validate_graph(graph)
+
+        self.assertIn("graph.project is required", errors)
+        self.assertIn("graph.sourceOfTruth is required", errors)
+        self.assertIn("graph has unexpected property: unexpected", errors)
+        self.assertIn("graph.generatedViews has unexpected property: html", errors)
+        self.assertIn("graph.generatedViews.markdown must be a string", errors)
+
+    def test_validation_enforces_node_edge_shape_and_endpoint_types(self):
+        root = self.temp_repo()
+        graph = graph_module.rebuild(root)
+        node_index = len(graph["nodes"])
+        edge_index = len(graph["edges"])
+        graph["nodes"].append(
+            {
+                "id": "node:bad-shape",
+                "type": "doc",
+                "label": "Bad shape node",
+                "path": 12,
+                "runId": ["T2"],
+                "status": False,
+                "metadata": [],
+                "extra": "not allowed",
+            }
+        )
+        graph["edges"].append(
+            {
+                "id": "E-BAD-SHAPE",
+                "from": [],
+                "to": "",
+                "type": "uses",
+                "label": False,
+                "extra": "not allowed",
+            }
+        )
+
+        errors = graph_module.validate_graph(graph)
+
+        self.assertIn(f"nodes[{node_index}] has unexpected property: extra", errors)
+        self.assertIn("node node:bad-shape.path must be a string", errors)
+        self.assertIn("node node:bad-shape.runId must be a string", errors)
+        self.assertIn("node node:bad-shape.status must be a string", errors)
+        self.assertIn("node node:bad-shape.metadata must be an object", errors)
+        self.assertIn(f"edges[{edge_index}] has unexpected property: extra", errors)
+        self.assertIn("edge E-BAD-SHAPE.from must be a non-empty string", errors)
+        self.assertIn("edge E-BAD-SHAPE.to must be a non-empty string", errors)
+        self.assertIn("edge E-BAD-SHAPE.label must be a string", errors)
+
     def test_cli_validate_lazily_backfills_missing_graph_and_rejects_bad_graph_file(self):
         root = self.temp_repo()
         graph_path = root / ".omp/line/graph/project-graph.json"

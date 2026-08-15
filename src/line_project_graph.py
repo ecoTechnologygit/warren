@@ -500,8 +500,43 @@ def graph_schema() -> dict[str, Any]:
 
 def validate_graph(graph: dict[str, Any]) -> list[str]:
     errors: list[str] = []
+    if not isinstance(graph, dict):
+        return ["graph must be an object"]
+
+    top_level_properties = {"version", "project", "description", "sourceOfTruth", "generatedViews", "nodes", "edges", "scoutPlan"}
+    required_top_level = {"version", "project", "sourceOfTruth", "nodes", "edges"}
+    node_properties = {"id", "type", "label", "path", "runId", "status", "metadata"}
+    edge_properties = {"id", "from", "to", "type", "label"}
+
+    for key in sorted(set(graph) - top_level_properties):
+        errors.append(f"graph has unexpected property: {key}")
+    for key in sorted(required_top_level - set(graph)):
+        errors.append(f"graph.{key} is required")
+
     if graph.get("version") != 1:
         errors.append("graph.version must be 1")
+    if "project" in graph and not isinstance(graph["project"], str):
+        errors.append("graph.project must be a string")
+    if "sourceOfTruth" in graph and not isinstance(graph["sourceOfTruth"], str):
+        errors.append("graph.sourceOfTruth must be a string")
+    if "description" in graph and not isinstance(graph["description"], str):
+        errors.append("graph.description must be a string")
+    if "scoutPlan" in graph and not isinstance(graph["scoutPlan"], dict):
+        errors.append("graph.scoutPlan must be an object")
+    if "generatedViews" in graph:
+        generated_views = graph["generatedViews"]
+        if not isinstance(generated_views, dict):
+            errors.append("graph.generatedViews must be an object")
+        else:
+            generated_view_properties = {"markdown", "mermaid", "schema"}
+            for key in sorted(set(generated_views) - generated_view_properties):
+                errors.append(f"graph.generatedViews has unexpected property: {key}")
+            for key in sorted(generated_view_properties - set(generated_views)):
+                errors.append(f"graph.generatedViews.{key} is required")
+            for key in sorted(generated_view_properties & set(generated_views)):
+                if not isinstance(generated_views[key], str):
+                    errors.append(f"graph.generatedViews.{key} must be a string")
+
     if not isinstance(graph.get("nodes"), list):
         errors.append("graph.nodes must be a list")
         nodes = []
@@ -518,38 +553,61 @@ def validate_graph(graph: dict[str, Any]) -> list[str]:
         if not isinstance(node, dict):
             errors.append(f"nodes[{index}] must be an object")
             continue
+        for key in sorted(set(node) - node_properties):
+            errors.append(f"nodes[{index}] has unexpected property: {key}")
+        for key in sorted({"id", "type", "label"} - set(node)):
+            errors.append(f"nodes[{index}].{key} is required")
         node_id = node.get("id")
         if not isinstance(node_id, str) or not node_id:
             errors.append(f"nodes[{index}].id must be a non-empty string")
-            continue
-        if node_id in node_ids:
-            errors.append(f"duplicate node id: {node_id}")
-        node_ids.add(node_id)
+            node_name = f"nodes[{index}]"
+        else:
+            node_name = node_id
+            if node_id in node_ids:
+                errors.append(f"duplicate node id: {node_id}")
+            node_ids.add(node_id)
         if node.get("type") not in NODE_TYPES:
-            errors.append(f"node {node_id} has invalid type {node.get('type')!r}")
+            errors.append(f"node {node_name} has invalid type {node.get('type')!r}")
         if not isinstance(node.get("label"), str) or not node.get("label"):
-            errors.append(f"node {node_id} requires a non-empty label")
+            errors.append(f"node {node_name} requires a non-empty label")
+        for key in ("path", "runId", "status"):
+            if key in node and not isinstance(node[key], str):
+                errors.append(f"node {node_name}.{key} must be a string")
+        if "metadata" in node and not isinstance(node["metadata"], dict):
+            errors.append(f"node {node_name}.metadata must be an object")
 
     edge_ids: set[str] = set()
     for index, edge in enumerate(edges):
         if not isinstance(edge, dict):
             errors.append(f"edges[{index}] must be an object")
             continue
+        for key in sorted(set(edge) - edge_properties):
+            errors.append(f"edges[{index}] has unexpected property: {key}")
+        for key in sorted({"id", "from", "to", "type"} - set(edge)):
+            errors.append(f"edges[{index}].{key} is required")
         edge_id = edge.get("id")
         if not isinstance(edge_id, str) or not edge_id:
             errors.append(f"edges[{index}].id must be a non-empty string")
-        elif edge_id in edge_ids:
-            errors.append(f"duplicate edge id: {edge_id}")
+            edge_name = f"edges[{index}]"
         else:
+            edge_name = edge_id
+            if edge_id in edge_ids:
+                errors.append(f"duplicate edge id: {edge_id}")
             edge_ids.add(edge_id)
         source = edge.get("from")
         target = edge.get("to")
-        if source not in node_ids:
-            errors.append(f"edge {edge_id or index} has dangling from endpoint: {source}")
-        if target not in node_ids:
-            errors.append(f"edge {edge_id or index} has dangling to endpoint: {target}")
+        if not isinstance(source, str) or not source:
+            errors.append(f"edge {edge_name}.from must be a non-empty string")
+        elif source not in node_ids:
+            errors.append(f"edge {edge_name} has dangling from endpoint: {source}")
+        if not isinstance(target, str) or not target:
+            errors.append(f"edge {edge_name}.to must be a non-empty string")
+        elif target not in node_ids:
+            errors.append(f"edge {edge_name} has dangling to endpoint: {target}")
         if edge.get("type") not in EDGE_TYPES:
-            errors.append(f"edge {edge_id or index} has invalid type {edge.get('type')!r}")
+            errors.append(f"edge {edge_name} has invalid type {edge.get('type')!r}")
+        if "label" in edge and not isinstance(edge["label"], str):
+            errors.append(f"edge {edge_name}.label must be a string")
     return errors
 
 

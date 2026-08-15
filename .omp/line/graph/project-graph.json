@@ -436,336 +436,342 @@
     {
       "from": "gate:unit",
       "id": "E-0073",
+      "to": "file:src/line_project_graph.py",
+      "type": "validates"
+    },
+    {
+      "from": "gate:unit",
+      "id": "E-0074",
       "to": "project:warren",
       "type": "guards"
     },
     {
       "from": "project:warren",
-      "id": "E-0074",
+      "id": "E-0075",
       "to": "command:diff",
       "type": "contains"
     },
     {
       "from": "project:warren",
-      "id": "E-0075",
+      "id": "E-0076",
       "to": "command:rebuild",
       "type": "contains"
     },
     {
       "from": "project:warren",
-      "id": "E-0076",
+      "id": "E-0077",
       "to": "command:render",
       "type": "contains"
     },
     {
       "from": "project:warren",
-      "id": "E-0077",
+      "id": "E-0078",
       "to": "command:scout-plan",
       "type": "contains"
     },
     {
       "from": "project:warren",
-      "id": "E-0078",
+      "id": "E-0079",
       "to": "command:validate",
       "type": "contains"
     },
     {
       "from": "project:warren",
-      "id": "E-0079",
+      "id": "E-0080",
       "to": "file:.omp/line/config.json",
       "type": "contains"
     },
     {
       "from": "project:warren",
-      "id": "E-0080",
+      "id": "E-0081",
       "to": "file:.omp/line/context/conventions.md",
       "type": "documents"
     },
     {
       "from": "project:warren",
-      "id": "E-0081",
+      "id": "E-0082",
       "to": "file:.omp/line/context/decisions.md",
       "type": "documents"
     },
     {
       "from": "project:warren",
-      "id": "E-0082",
+      "id": "E-0083",
       "to": "file:.omp/line/context/repo-map.md",
       "type": "documents"
     },
     {
       "from": "project:warren",
-      "id": "E-0083",
+      "id": "E-0084",
       "to": "file:.omp/line/context/vision.md",
       "type": "documents"
     },
     {
       "from": "project:warren",
-      "id": "E-0084",
+      "id": "E-0085",
       "to": "file:README.md",
       "type": "documents"
     },
     {
       "from": "project:warren",
-      "id": "E-0085",
+      "id": "E-0086",
       "to": "file:docs/company-research-line-spec.md",
       "type": "documents"
     },
     {
       "from": "project:warren",
-      "id": "E-0086",
+      "id": "E-0087",
       "to": "file:src/__init__.py",
       "type": "implements"
     },
     {
       "from": "project:warren",
-      "id": "E-0087",
-      "to": "file:src/company_research_line.py",
-      "type": "implements"
-    },
-    {
-      "from": "project:warren",
       "id": "E-0088",
-      "to": "file:src/line_project_graph.py",
+      "to": "file:src/company_research_line.py",
       "type": "implements"
     },
     {
       "from": "project:warren",
       "id": "E-0089",
+      "to": "file:src/line_project_graph.py",
+      "type": "implements"
+    },
+    {
+      "from": "project:warren",
+      "id": "E-0090",
       "to": "file:tests/test_company_research_line.py",
       "type": "tests"
     },
     {
       "from": "project:warren",
-      "id": "E-0090",
+      "id": "E-0091",
       "to": "file:tests/test_line_project_graph.py",
       "type": "tests"
     },
     {
       "from": "project:warren",
-      "id": "E-0091",
+      "id": "E-0092",
       "to": "improvement:P1",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0092",
+      "id": "E-0093",
       "to": "improvement:P10",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0093",
+      "id": "E-0094",
       "to": "improvement:P11",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0094",
+      "id": "E-0095",
       "to": "improvement:P2",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0095",
+      "id": "E-0096",
       "to": "improvement:P3",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0096",
+      "id": "E-0097",
       "to": "improvement:P4",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0097",
+      "id": "E-0098",
       "to": "improvement:P5",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0098",
+      "id": "E-0099",
       "to": "improvement:P6",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0099",
+      "id": "E-0100",
       "to": "improvement:P7",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0100",
+      "id": "E-0101",
       "to": "improvement:P8",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0101",
+      "id": "E-0102",
       "to": "improvement:P9",
       "type": "proposes"
     },
     {
       "from": "project:warren",
-      "id": "E-0102",
+      "id": "E-0103",
       "to": "task:T1",
       "type": "contains"
     },
     {
       "from": "scout:docs-decisions",
-      "id": "E-0103",
-      "to": "project:warren",
-      "type": "audits"
-    },
-    {
-      "from": "scout:graph-integrity",
       "id": "E-0104",
       "to": "project:warren",
       "type": "audits"
     },
     {
-      "from": "scout:implementation-coverage",
+      "from": "scout:graph-integrity",
       "id": "E-0105",
       "to": "project:warren",
       "type": "audits"
     },
     {
-      "from": "scout:test-gate",
+      "from": "scout:implementation-coverage",
       "id": "E-0106",
       "to": "project:warren",
       "type": "audits"
     },
     {
-      "from": "scout:vision-drift",
+      "from": "scout:test-gate",
       "id": "E-0107",
       "to": "project:warren",
       "type": "audits"
     },
     {
-      "from": "task:T1",
+      "from": "scout:vision-drift",
       "id": "E-0108",
+      "to": "project:warren",
+      "type": "audits"
+    },
+    {
+      "from": "task:T1",
+      "id": "E-0109",
       "to": "file:.omp/line/runs/T1/decision.md",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0109",
+      "id": "E-0110",
       "to": "file:.omp/line/runs/T1/flow.json",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0110",
+      "id": "E-0111",
       "to": "file:.omp/line/runs/T1/flow.md",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0111",
+      "id": "E-0112",
       "to": "file:.omp/line/runs/T1/flow.mmd",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0112",
+      "id": "E-0113",
       "to": "file:.omp/line/runs/T1/gates.txt",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0113",
+      "id": "E-0114",
       "to": "file:.omp/line/runs/T1/handoff.md",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0114",
+      "id": "E-0115",
       "to": "file:.omp/line/runs/T1/microsoft-smoke/company_report.md",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0115",
+      "id": "E-0116",
       "to": "file:.omp/line/runs/T1/microsoft-smoke/derived_values.json",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0116",
+      "id": "E-0117",
       "to": "file:.omp/line/runs/T1/microsoft-smoke/facts.json",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0117",
+      "id": "E-0118",
       "to": "file:.omp/line/runs/T1/microsoft-smoke/identity.json",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0118",
+      "id": "E-0119",
       "to": "file:.omp/line/runs/T1/microsoft-smoke/source_gate.json",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0119",
+      "id": "E-0120",
       "to": "file:.omp/line/runs/T1/microsoft-smoke/source_map.json",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0120",
+      "id": "E-0121",
       "to": "file:.omp/line/runs/T1/plan.md",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0121",
+      "id": "E-0122",
       "to": "file:.omp/line/runs/T1/review.md",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0122",
+      "id": "E-0123",
       "to": "file:.omp/line/runs/T1/task.md",
       "type": "has-run-artifact"
     },
     {
       "from": "task:T1",
-      "id": "E-0123",
+      "id": "E-0124",
       "to": "file:schemas/fact.schema.json",
       "type": "uses"
     },
     {
       "from": "task:T1",
-      "id": "E-0124",
+      "id": "E-0125",
       "to": "file:schemas/source.schema.json",
       "type": "uses"
     },
     {
       "from": "task:T1",
-      "id": "E-0125",
+      "id": "E-0126",
       "to": "file:src/company_research_line.py",
       "type": "implements"
     },
     {
       "from": "task:T1",
-      "id": "E-0126",
+      "id": "E-0127",
       "to": "file:templates/company-report.md",
       "type": "uses"
     },
     {
       "from": "task:T1",
-      "id": "E-0127",
+      "id": "E-0128",
       "to": "file:tests/fixtures/microsoft_2024.json",
       "type": "uses"
     },
     {
       "from": "task:T1",
-      "id": "E-0128",
+      "id": "E-0129",
       "to": "flow:T1",
       "type": "has-flow-step"
     }
@@ -820,10 +826,10 @@
       "id": "file:.omp/line/config.json",
       "label": "Line config",
       "metadata": {
-        "bytes": 360,
+        "bytes": 390,
         "lines": 20,
         "path": ".omp/line/config.json",
-        "sha256": "69eaf25931877fe1f6cb5ca803a3fcde43606b97c959de10363d7222a53bdbec"
+        "sha256": "0dc9373a598792385c4e9bef694e82cba3ac480a3eb06cf254ebacb1b9c2a529"
       },
       "path": ".omp/line/config.json",
       "type": "config"
@@ -1186,10 +1192,10 @@
       "id": "file:src/line_project_graph.py",
       "label": "line_project_graph.py",
       "metadata": {
-        "bytes": 33868,
-        "lines": 792,
+        "bytes": 37314,
+        "lines": 850,
         "path": "src/line_project_graph.py",
-        "sha256": "b18e17c2ebf8be8be1441cdc68d38fcacde900be1a06ae456f504b07318ae10d"
+        "sha256": "f92878fc26f873231151da7e78c8685303cc237be7c7b5b19a09be4657b772db"
       },
       "path": "src/line_project_graph.py",
       "type": "source-file"
@@ -1234,10 +1240,10 @@
       "id": "file:tests/test_line_project_graph.py",
       "label": "test_line_project_graph.py",
       "metadata": {
-        "bytes": 7922,
-        "lines": 168,
+        "bytes": 10355,
+        "lines": 225,
         "path": "tests/test_line_project_graph.py",
-        "sha256": "33c6e839f393c23abaf0054f8bd9e0161f820bc76d9472d78cc322a09fc0a964"
+        "sha256": "089accc6af130ed85a758575a6de01f246d731ac580531073739d7f6fc5e60e1"
       },
       "path": "tests/test_line_project_graph.py",
       "type": "test"
@@ -1266,7 +1272,7 @@
       "id": "gate:unit",
       "label": "unit",
       "metadata": {
-        "cmd": "python3 -m unittest tests.test_company_research_line",
+        "cmd": "python3 -m unittest tests.test_company_research_line tests.test_line_project_graph",
         "fast": true
       },
       "type": "gate"

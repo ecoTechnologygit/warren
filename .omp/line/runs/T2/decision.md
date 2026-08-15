@@ -12,7 +12,7 @@ Implemented the `/line` project graph prototype as a project-local, deterministi
 
 ## Tradeoffs
 
-- The graph schema is emitted as JSON Schema, but validation is implemented directly with standard-library Python rather than adding a JSON Schema dependency. It checks the graph invariants this task needs: required graph lists, duplicate IDs, valid node/edge types, labels, and dangling endpoints.
+- The graph schema is emitted as JSON Schema, but validation is implemented directly with standard-library Python rather than adding a JSON Schema dependency. It now mirrors the emitted schema shape: required top-level graph fields, no unexpected top-level/node/edge properties, optional field type checks, duplicate IDs, valid node/edge types, labels, endpoint string validation, and dangling endpoints.
 - The backfill is intentionally repository-shape aware instead of generic filesystem crawling. That makes the graph stable and meaningful for Warren's current line artifacts while preserving deterministic output.
 - Large T1 diff artifacts are omitted from graph node hashing to keep the graph useful and lightweight; the rest of `.omp/line/runs/T1/` is represented, including task, gates, review, smoke outputs, decisions, handoff, and generated flow artifacts.
 
